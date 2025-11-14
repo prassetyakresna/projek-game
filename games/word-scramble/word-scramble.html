@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word Scramble - Provinsi Indonesia</title>
+  <link rel="stylesheet" href="word-scramble.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="background-pattern"></div>
+  
+  <div class="game-container">
+    <a href="../game-menu/game.html" class="back-btn">← Kembali</a>
+    
+    <div class="game-header">
+      <h1>🔤 Word Scramble</h1>
+      <p>Susun huruf jadi nama provinsi!</p>
+    </div>
+
+    <div class="game-stats">
+      <div class="stat-item">
+        <span class="stat-label">Skor</span>
+        <span class="stat-value" id="score">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Level</span>
+        <span class="stat-value" id="level">1</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">⏱️ Waktu</span>
+        <span class="stat-value" id="timer">30</span>
+      </div>
+      <div class="stat-item streak">
+        <span class="stat-label">🔥 Streak</span>
+        <span class="stat-value" id="streak">0</span>
+      </div>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <div class="difficulty-badge" id="difficultyBadge">MUDAH</div>
+
+    <div class="scramble-container">
+      <div class="scramble-word" id="scrambledWord"></div>
+      <div class="hint-container" id="hintContainer" style="display: none;">
+        <span class="hint-text">💡 <span id="hintText"></span></span>
+      </div>
+    </div>
+
+    <input type="text" class="scramble-input" id="answerInput" placeholder="Ketik jawabanmu..." autocomplete="off">
+    
+    <div class="button-group">
+      <button class="game-btn primary" onclick="checkAnswer()">
+        <span class="btn-icon">✓</span>
+        <span class="btn-text">Cek Jawaban</span>
+      </button>
+      <button class="game-btn hint-btn" onclick="useHint()" id="hintBtn">
+        <span class="btn-icon">💡</span>
+        <span class="btn-text">Hint (<span id="hintCount">3</span>)</span>
+      </button>
+      <button class="game-btn secondary" onclick="skipQuestion()">
+        <span class="btn-icon">→</span>
+        <span class="btn-text">Skip</span>
+      </button>
+    </div>
+
+    <div id="result"></div>
+    <div class="combo-display" id="comboDisplay"></div>
+  </div>
+
+  <div class="game-over-modal" id="gameOverModal">
+    <div class="modal-content">
+      <h2>⏰ Waktu Habis!</h2>
+      <div class="final-stats">
+        <p>Skor Akhir: <span id="finalScore">0</span></p>
+        <p>Level Tertinggi: <span id="finalLevel">1</span></p>
+        <p>Streak Terbaik: <span id="finalStreak">0</span></p>
+      </div>
+      <button class="game-btn primary" onclick="restartGame()">🔄 Main Lagi</button>
+      <a href="../game-menu/game.html" class="game-btn secondary">← Kembali</a>
+    </div>
+  </div>
+
+  <script src="../../js/game-tracker.js"></script>
+  <script src="word-scramble.js"></script>
+  <script>
+    let gameTracker = new GameTracker(GAME_IDS['word-scramble'], 'Word Scramble');
+    
+    const originalRestartGame = window.restartGame;
+    window.restartGame = async function() {
+      const score = parseInt(document.getElementById('score').textContent);
+      await gameTracker.saveScore(score, true);
+      gameTracker = new GameTracker(GAME_IDS['word-scramble'], 'Word Scramble');
+      originalRestartGame();
+    };
+  </script>
+</body>
+</html>

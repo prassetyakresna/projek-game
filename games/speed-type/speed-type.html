@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Typing Race - Speed Type Challenge</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="speed-type.css">
+</head>
+<body>
+  <div class="background-pattern"></div>
+  <canvas id="particles"></canvas>
+  
+  <div class="game-container">
+    <a href="../game-menu/game.html" class="back-btn">← Kembali</a>
+
+    <div id="start-menu" class="menu-screen">
+      <h1 class="title-glow">⚡ TYPING RACE ⚡</h1>
+      <p class="subtitle">Ketik kata sebelum jatuh ke garis bawah!</p>
+      <div class="high-score-display">
+        <span class="trophy-icon">🏆</span>
+        <span>High Score: <span id="high-score-menu">0</span></span>
+      </div>
+      <div class="difficulty-selector">
+        <button class="diff-btn" data-diff="easy">😊 Mudah</button>
+        <button class="diff-btn active" data-diff="normal">⚡ Normal</button>
+        <button class="diff-btn" data-diff="hard">🔥 Sulit</button>
+      </div>
+      <button class="game-btn pulse" id="startBtn">Mulai Game</button>
+    </div>
+
+    <div id="game-screen" class="hidden">
+      <div class="game-header">
+        <div class="game-stats">
+          <div class="stat-item">
+            <span class="stat-label">Skor</span>
+            <span class="stat-value" id="score">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Level</span>
+            <span class="stat-value" id="level">1</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Combo</span>
+            <span class="stat-value combo-value" id="combo">0x</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Lives</span>
+            <span class="stat-value" id="lives">❤️❤️❤️</span>
+          </div>
+        </div>
+        <div class="secondary-stats">
+          <div class="mini-stat">
+            <span class="mini-label">WPM:</span>
+            <span class="mini-value" id="wpm">0</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-label">Akurasi:</span>
+            <span class="mini-value" id="accuracy">100%</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-label">High:</span>
+            <span class="mini-value" id="high-score">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-area">
+        <div id="words-container"></div>
+        <div id="powerups-container"></div>
+        <div id="combo-display" class="combo-display hidden"></div>
+        <div id="feedback" class="feedback-text"></div>
+        <div id="streak-display" class="streak-display hidden"></div>
+        <div id="progress-bar" class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="bottom-line" class="danger-line"></div>
+      <div class="input-indicator">Ketik huruf yang di-highlight!</div>
+    </div>
+
+    <div id="game-over" class="menu-screen hidden">
+      <h2 class="game-over-title">🎮 Game Over!</h2>
+      <div class="final-stats">
+        <div class="final-stat-item">
+          <span class="final-label">Skor Akhir</span>
+          <span class="final-value" id="final-score">0</span>
+        </div>
+        <div class="final-stat-item">
+          <span class="final-label">Level Tertinggi</span>
+          <span class="final-value" id="final-level">1</span>
+        </div>
+        <div class="final-stat-item">
+          <span class="final-label">WPM Rata-rata</span>
+          <span class="final-value" id="final-wpm">0</span>
+        </div>
+        <div class="final-stat-item">
+          <span class="final-label">Akurasi</span>
+          <span class="final-value" id="final-accuracy">100%</span>
+        </div>
+        <div class="final-stat-item">
+          <span class="final-label">Combo Terbaik</span>
+          <span class="final-value" id="final-combo">0x</span>
+        </div>
+        <div class="final-stat-item">
+          <span class="final-label">Power-ups</span>
+          <span class="final-value" id="final-powerups">0</span>
+        </div>
+        <div class="final-stat-item">
+          <span class="final-label">Kata Diketik</span>
+          <span class="final-value" id="final-words">0</span>
+        </div>
+      </div>
+      <div id="new-record" class="new-record hidden">🏆 NEW HIGH SCORE! 🏆</div>
+      <div id="achievements" class="achievements-display"></div>
+      <button class="game-btn pulse" id="restartBtn">Main Lagi</button>
+    </div>
+  </div>
+
+  <script src="../../js/game-tracker.js"></script>
+  <script src="speed-type.js"></script>
+  <script>
+    let gameTracker = new GameTracker(GAME_IDS['speed-type'], 'Speed Type');
+    
+    const originalRestartBtn = document.getElementById('restartBtn');
+    if (originalRestartBtn) {
+      originalRestartBtn.addEventListener('click', async function() {
+        const score = parseInt(document.getElementById('final-score').textContent);
+        await gameTracker.saveScore(score, true);
+        gameTracker = new GameTracker(GAME_IDS['speed-type'], 'Speed Type');
+      });
+    }
+  </script>
+</body>
+</html>

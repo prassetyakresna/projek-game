@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard User</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #1a3a1a 0%, #2d5a2d 50%, #3d6a3d 100%); min-height: 100vh; padding: 20px; position: relative; }
+    body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 15% 20%, rgba(139, 195, 74, 0.15) 0%, transparent 40%), radial-gradient(circle at 85% 80%, rgba(76, 175, 80, 0.15) 0%, transparent 40%); z-index: 0; }
+    .container { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+    .header { background: linear-gradient(145deg, rgba(26, 58, 26, 0.98), rgba(34, 60, 34, 0.95)); border-radius: 20px; padding: 30px; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 30px rgba(76, 175, 80, 0.3); border: 3px solid rgba(139, 195, 74, 0.4); backdrop-filter: blur(12px); }
+    .profile { display: flex; align-items: center; gap: 20px; }
+    .avatar { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #558b2f 0%, #689f38 50%, #7cb342 100%); display: flex; align-items: center; justify-content: center; font-size: 40px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 0 20px rgba(139, 195, 74, 0.4); border: 3px solid rgba(139, 195, 74, 0.6); }
+    .profile-info h2 { color: #dcedc8; margin-bottom: 5px; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6); }
+    .profile-info p { color: #c5e1a5; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5); }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 20px; }
+    .stat-card { background: linear-gradient(145deg, rgba(26, 58, 26, 0.98), rgba(34, 60, 34, 0.95)); border-radius: 15px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.4), 0 0 15px rgba(76, 175, 80, 0.2); border: 2px solid rgba(139, 195, 74, 0.3); backdrop-filter: blur(10px); }
+    .stat-card h3 { color: #c5e1a5; margin-bottom: 10px; font-size: 14px; text-transform: uppercase; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5); }
+    .stat-card .value { font-size: 36px; font-weight: bold; color: #dcedc8; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6); }
+    .history { background: linear-gradient(145deg, rgba(26, 58, 26, 0.98), rgba(34, 60, 34, 0.95)); border-radius: 20px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 30px rgba(76, 175, 80, 0.3); border: 3px solid rgba(139, 195, 74, 0.4); backdrop-filter: blur(12px); }
+    .history h2 { margin-bottom: 20px; color: #dcedc8; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6); }
+    .history-item { padding: 15px; border-bottom: 1px solid rgba(139, 195, 74, 0.2); display: flex; justify-content: space-between; align-items: center; }
+    .history-item:last-child { border-bottom: none; }
+    .history-item strong { color: #dcedc8; }
+    .history-item p { color: #aed581; }
+    .btn { padding: 10px 20px; background: linear-gradient(135deg, #558b2f 0%, #689f38 100%); color: white; border: 2px solid rgba(139, 195, 74, 0.6); border-radius: 10px; cursor: pointer; text-decoration: none; display: inline-block; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 15px rgba(76, 175, 80, 0.3); font-weight: 600; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5); transition: all 0.3s ease; }
+    .btn:hover { background: linear-gradient(135deg, #689f38 0%, #7cb342 100%); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), 0 0 20px rgba(139, 195, 74, 0.5); border-color: rgba(139, 195, 74, 0.8); }
+    .btn-logout { background: linear-gradient(135deg, #c62828 0%, #e53935 100%); border-color: rgba(244, 67, 54, 0.6); }
+    .btn-logout:hover { background: linear-gradient(135deg, #e53935 0%, #ef5350 100%); border-color: rgba(244, 67, 54, 0.8); }
+    .btn-group { margin-left: auto; display: flex; gap: 10px; }
+    
+    @media (max-width: 768px) {
+      body { padding: 15px; }
+      .header { padding: 20px; border-radius: 16px; }
+      .profile { flex-wrap: wrap; gap: 15px; }
+      .avatar { width: 60px; height: 60px; font-size: 30px; }
+      .profile-info h2 { font-size: 1.3rem; }
+      .profile-info p { font-size: 0.9rem; }
+      .btn-group { width: 100%; margin-left: 0; justify-content: center; }
+      .btn { padding: 8px 16px; font-size: 0.9rem; }
+      .stats-grid { grid-template-columns: 1fr; gap: 15px; }
+      .stat-card { padding: 20px; }
+      .stat-card .value { font-size: 30px; }
+      .history { padding: 20px; border-radius: 16px; }
+      .history h2 { font-size: 1.3rem; }
+      .history-item { flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px; }
+      .history-item > div:last-child { text-align: left !important; }
+    }
+    
+    @media (max-width: 480px) {
+      body { padding: 10px; }
+      .header { padding: 15px; }
+      .profile { gap: 12px; }
+      .avatar { width: 50px; height: 50px; font-size: 24px; border: 2px solid rgba(139, 195, 74, 0.6); }
+      .profile-info h2 { font-size: 1.1rem; }
+      .profile-info p { font-size: 0.8rem; }
+      .btn { padding: 7px 12px; font-size: 0.85rem; }
+      .btn i { font-size: 0.9rem; }
+      .stat-card { padding: 15px; }
+      .stat-card h3 { font-size: 12px; }
+      .stat-card .value { font-size: 26px; }
+      .history { padding: 15px; }
+      .history h2 { font-size: 1.1rem; }
+      .history-item strong { font-size: 0.95rem; }
+      .history-item p { font-size: 12px !important; }
+      .history-item strong[style*="font-size: 20px"] { font-size: 18px !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="profile">
+        <div class="avatar">👤</div>
+        <div class="profile-info">
+          <h2 id="userName">Loading...</h2>
+          <p id="userEmail">Loading...</p>
+          <p>Level <span id="userLevel">0</span> | <span id="userExp">0</span> EXP | <span id="userCoins">0</span> Coins</p>
+        </div>
+        <div class="btn-group">
+          <a href="edit-profile.html" class="btn"><i class="fas fa-user-edit"></i> Edit Profile</a>
+          <a href="../index.html" class="btn"><i class="fas fa-home"></i> Home</a>
+          <button onclick="logout()" class="btn btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3><i class="fas fa-gamepad"></i> Total Games</h3>
+        <div class="value" id="totalGames">0</div>
+      </div>
+      <div class="stat-card">
+        <h3><i class="fas fa-trophy"></i> Achievements</h3>
+        <div class="value" id="totalAchievements">0</div>
+      </div>
+      <div class="stat-card">
+        <h3><i class="fas fa-star"></i> Total Score</h3>
+        <div class="value" id="totalScore">0</div>
+      </div>
+    </div>
+
+    <div class="history">
+      <h2><i class="fas fa-history"></i> Game History</h2>
+      <div id="historyList">Loading...</div>
+    </div>
+  </div>
+
+  <script>
+    async function loadProfile() {
+      try {
+        const response = await fetch('../api/user/get-profile.php');
+        const result = await response.json();
+        
+        if (result.success) {
+          const user = result.data;
+          document.getElementById('userName').textContent = user.full_name;
+          document.getElementById('userEmail').textContent = user.email;
+          document.getElementById('userLevel').textContent = user.level;
+          document.getElementById('userExp').textContent = user.total_exp;
+          document.getElementById('userCoins').textContent = user.total_coins;
+          document.getElementById('totalGames').textContent = user.total_games;
+          document.getElementById('totalAchievements').textContent = user.total_achievements;
+        } else {
+          window.location.href = '../auth/login/login.html';
+        }
+      } catch (error) {
+        window.location.href = '../auth/login/login.html';
+      }
+    }
+
+    async function loadHistory() {
+      try {
+        const response = await fetch('../api/user/get-history.php');
+        const result = await response.json();
+        
+        if (result.success) {
+          const historyList = document.getElementById('historyList');
+          if (result.data.length === 0) {
+            historyList.innerHTML = '<p style="text-align: center; color: #aed581;">Belum ada history game</p>';
+          } else {
+            historyList.innerHTML = result.data.map(item => `
+              <div class="history-item">
+                <div>
+                  <strong>${item.game_name}</strong>
+                  <p style="color: #aed581; font-size: 14px;">${new Date(item.played_at).toLocaleString('id-ID')}</p>
+                </div>
+                <div style="text-align: right;">
+                  <strong style="color: #c5e1a5; font-size: 20px;">${item.score}</strong>
+                  <p style="color: #aed581; font-size: 14px;">+${item.exp_earned} EXP</p>
+                </div>
+              </div>
+            `).join('');
+          }
+        }
+      } catch (error) {
+        document.getElementById('historyList').innerHTML = '<p style="text-align: center; color: #aed581;">Gagal memuat history</p>';
+      }
+    }
+
+    async function logout() {
+      try {
+        await fetch('../api/auth/logout.php');
+        localStorage.removeItem('user');
+        alert('Logout berhasil!');
+        window.location.href = '../index.html';
+      } catch (error) {
+        alert('Logout gagal');
+      }
+    }
+
+    loadProfile();
+    loadHistory();
+  </script>
+</body>
+</html>

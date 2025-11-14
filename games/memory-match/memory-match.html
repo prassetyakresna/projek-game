@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Match - Provinsi Indonesia</title>
+  <link rel="stylesheet" href="memory-match.css">
+  <link rel="stylesheet" href="../achievement/game-system.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Memuat Game...</div>
+  </div>
+  <div class="combo-display" id="comboDisplay"></div>
+  <div class="streak-display" id="streakDisplay"></div>
+  <div class="background-pattern"></div>
+  
+  <div class="game-container">
+    <a href="../game-menu/game.html" class="back-btn">← Kembali</a>
+    
+    <div class="game-header">
+      <h1>🧠 Memory Match</h1>
+      <p>Cocokkan provinsi dengan ibukotanya!</p>
+    </div>
+
+    <!-- Level Selector -->
+    <div class="level-selector">
+      <button class="level-btn active" onclick="changeLevel(1)" data-level="1">Mudah</button>
+      <button class="level-btn" onclick="changeLevel(2)" data-level="2">Sedang</button>
+      <button class="level-btn" onclick="changeLevel(3)" data-level="3">Sulit</button>
+    </div>
+
+    <div class="game-stats">
+      <div class="stat-item">
+        <span class="stat-label">⏱️ Waktu</span>
+        <span class="stat-value" id="timer">0:00</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">👣 Langkah</span>
+        <span class="stat-value" id="moves">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">⭐ Skor</span>
+        <span class="stat-value" id="score">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">🔥 Combo</span>
+        <span class="stat-value" id="combo">0x</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">🏆 Terbaik</span>
+        <span class="stat-value" id="highScore">0</span>
+      </div>
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar" style="width: 0%">0%</div>
+    </div>
+
+    <div class="memory-grid" id="memoryGrid"></div>
+
+    <button class="game-btn" onclick="resetGame()">🔄 Main Lagi</button>
+  </div>
+
+  <script src="../../js/game-tracker.js"></script>
+  <script src="memory-match.js"></script>
+  <script>
+    let gameTracker = new GameTracker(GAME_IDS['memory-match'], 'Memory Match');
+    
+    const originalResetGame = window.resetGame;
+    window.resetGame = function() {
+      gameTracker = new GameTracker(GAME_IDS['memory-match'], 'Memory Match');
+      originalResetGame();
+    };
+    
+    const originalGameComplete = window.gameComplete;
+    window.gameComplete = async function() {
+      originalGameComplete();
+      
+      const result = await gameTracker.saveScore(gameState.finalScore, true);
+      if (result) {
+        console.log(`+${result.exp_earned} EXP, +${result.coins_earned} Coins`);
+      }
+    };
+  </script>
+</body>
+</html>

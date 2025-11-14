@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pencapaian - Game Edukatif</title>
+  <link rel="stylesheet" href="game-system.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    .achievement-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .achievement-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .achievement-title {
+      font-size: 3rem;
+      color: #ffd700;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 215, 0, 0.6);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    
+    .achievement-subtitle {
+      color: #c5e1a5;
+      font-size: 1.2rem;
+      font-family: 'VT323', monospace;
+    }
+    
+    .back-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .back-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+  </style>
+</head>
+<body>
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Memuat Pencapaian...</div>
+  </div>
+
+  <div class="background-pattern"></div>
+  
+  <div class="achievement-container">
+    <div class="achievement-header">
+      <a href="../game-menu/game.html" class="back-btn" style="margin-bottom: 20px;">← Kembali</a>
+      <h1 class="achievement-title">🏆 Pencapaian</h1>
+      <p class="achievement-subtitle">Koleksi Prestasi Anda</p>
+    </div>
+
+    <div class="stats-panel">
+      <h3 style="color: #ffd700; text-align: center; margin-bottom: 20px; font-size: 1.5rem;">Statistik Global</h3>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-value" id="totalGames">0</span>
+          <span class="stat-label">Total Game</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value" id="totalScore">0</span>
+          <span class="stat-label">Total Skor</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value" id="gamesCompleted">0</span>
+          <span class="stat-label">Game Selesai</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value" id="totalTime">0</span>
+          <span class="stat-label">Total Waktu (menit)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-panel" style="margin-top: 30px;">
+      <h3 style="color: #ffd700; text-align: center; margin-bottom: 20px; font-size: 1.5rem;">Koleksi Achievement</h3>
+      <div class="achievement-grid" id="achievementGrid">
+        <!-- Achievements will be populated here -->
+      </div>
+    </div>
+  </div>
+
+  <script src="game-system.js"></script>
+  <script>
+    const achievementData = {
+      firstWin: {
+        icon: '🏆',
+        name: 'Kemenangan Pertama',
+        description: 'Selesaikan game pertama kali'
+      },
+      speedster: {
+        icon: '⚡',
+        name: 'Kilat',
+        description: 'Selesaikan game dalam waktu < 60 detik'
+      },
+      perfectScore: {
+        icon: '💯',
+        name: 'Skor Sempurna',
+        description: 'Dapatkan high score baru'
+      },
+      dedicated: {
+        icon: '🎯',
+        name: 'Pemain Setia',
+        description: 'Selesaikan 10 game'
+      },
+      master: {
+        icon: '👑',
+        name: 'Master',
+        description: 'Selesaikan 50 game'
+      }
+    };
+
+    function loadAchievements() {
+      const achievements = gameSystem.achievements;
+      const grid = document.getElementById('achievementGrid');
+      grid.innerHTML = '';
+
+      Object.keys(achievementData).forEach(key => {
+        const data = achievementData[key];
+        const isUnlocked = achievements[key];
+        
+        const item = document.createElement('div');
+        item.className = `achievement-item ${isUnlocked ? 'unlocked' : 'locked'}`;
+        item.innerHTML = `
+          <div class="achievement-icon">${data.icon}</div>
+          <div class="achievement-name">${data.name}</div>
+          <div style="font-size: 0.75rem; color: #aed581; margin-top: 5px;">${data.description}</div>
+        `;
+        grid.appendChild(item);
+      });
+    }
+
+    function loadStats() {
+      const stats = gameSystem.stats;
+      document.getElementById('totalGames').textContent = stats.totalGamesPlayed;
+      document.getElementById('totalScore').textContent = stats.totalScore;
+      document.getElementById('gamesCompleted').textContent = stats.gamesCompleted;
+      document.getElementById('totalTime').textContent = Math.floor(stats.totalTime / 60);
+    }
+
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loadingScreen').classList.add('hidden');
+      }, 600);
+      
+      loadAchievements();
+      loadStats();
+    });
+
+    document.querySelector('.back-btn').addEventListener('click', () => {
+      gameSystem.playSound('click');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>projek game</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    .user-profile { position: absolute; top: 20px; right: 20px; z-index: 100; }
+    .profile-avatar { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #558b2f 0%, #689f38 50%, #7cb342 100%); display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; border: 3px solid rgba(139, 195, 74, 0.6); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 15px rgba(76, 175, 80, 0.4); transition: all 0.3s ease; }
+    .profile-avatar:hover { transform: scale(1.1); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), 0 0 20px rgba(139, 195, 74, 0.6); }
+    .dropdown-menu { position: absolute; top: 60px; right: 0; background: linear-gradient(145deg, rgba(26, 58, 26, 0.98), rgba(34, 60, 34, 0.95)); border-radius: 12px; padding: 10px; min-width: 200px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 20px rgba(76, 175, 80, 0.3); border: 2px solid rgba(139, 195, 74, 0.4); backdrop-filter: blur(12px); display: none; }
+    .dropdown-menu.show { display: block; animation: slideDown 0.3s ease; }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    .dropdown-header { padding: 12px; border-bottom: 1px solid rgba(139, 195, 74, 0.3); margin-bottom: 8px; }
+    .dropdown-header .name { color: #dcedc8; font-weight: 600; font-size: 14px; display: block; margin-bottom: 4px; }
+    .dropdown-header .level { color: #aed581; font-size: 12px; }
+    .dropdown-item { padding: 10px 12px; color: #c5e1a5; text-decoration: none; display: flex; align-items: center; gap: 10px; border-radius: 8px; transition: all 0.3s ease; cursor: pointer; font-size: 14px; }
+    .dropdown-item:hover { background: rgba(139, 195, 74, 0.2); color: #dcedc8; }
+    .dropdown-item i { width: 18px; }
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(5px); z-index: 9999; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease; }
+    .modal.show { opacity: 1; }
+    .modal-content { background: linear-gradient(145deg, rgba(26, 58, 26, 0.98), rgba(34, 60, 34, 0.95)); border-radius: 24px; padding: 40px 30px; max-width: 400px; width: 90%; text-align: center; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(76, 175, 80, 0.4); border: 3px solid rgba(139, 195, 74, 0.5); transform: scale(0.7); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    .modal.show .modal-content { transform: scale(1); }
+    .modal-icon { width: 80px; height: 80px; margin: 0 auto 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 3rem; font-weight: bold; color: white; animation: icon-pop 0.5s ease; }
+    @keyframes icon-pop { 0% { transform: scale(0); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+    .modal-content.success .modal-icon { background: linear-gradient(135deg, #558b2f 0%, #689f38 100%); box-shadow: 0 10px 30px rgba(76, 175, 80, 0.5); }
+    .modal-content.error .modal-icon { background: linear-gradient(135deg, #c62828 0%, #e53935 100%); box-shadow: 0 10px 30px rgba(229, 57, 53, 0.5); }
+    .modal-title { font-size: 1.8rem; color: #dcedc8; margin: 0 0 15px 0; font-weight: 700; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6); }
+    .modal-message { font-size: 1.05rem; color: #c5e1a5; margin: 0 0 30px 0; line-height: 1.5; }
+    .modal-btn { padding: 14px 40px; border-radius: 14px; font-size: 1.1rem; font-weight: 700; border: none; cursor: pointer; background: linear-gradient(135deg, #558b2f 0%, #689f38 100%); color: white; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); transition: all 0.3s ease; font-family: 'Poppins', sans-serif; }
+    .modal-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); }
+    @media (max-width: 480px) {
+      .user-profile { top: 15px; right: 15px; }
+      .profile-avatar { width: 45px; height: 45px; font-size: 20px; border: 2px solid rgba(139, 195, 74, 0.6); }
+      .dropdown-menu { min-width: 180px; }
+      .modal-content { padding: 30px 20px; }
+      .modal-icon { width: 70px; height: 70px; font-size: 2.5rem; }
+      .modal-title { font-size: 1.5rem; }
+      .modal-message { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="background-pattern"></div>
+  
+  <div class="game-container">
+    <div class="game-header">
+      <div id="userInfo" class="user-profile" style="display: none;">
+        <div class="profile-avatar" onclick="toggleDropdown()">👤</div>
+        <div id="dropdownMenu" class="dropdown-menu">
+          <div class="dropdown-header">
+            <span class="name" id="userName">Loading...</span>
+            <span class="level" id="userLevel">Level 0</span>
+          </div>
+          <a href="user/dashboard.html" class="dropdown-item">
+            <i class="fas fa-tachometer-alt"></i> Dashboard
+          </a>
+          <div class="dropdown-item" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </div>
+        </div>
+      </div>
+      <div id="authLinks" style="position: absolute; top: 20px; right: 20px;">
+        <a href="auth/login/login.html" style="color: white; margin-right: 10px; text-decoration: none; font-weight: 600;">Login</a>
+        <a href="auth/register/register.html" style="color: white; text-decoration: none; font-weight: 600;">Register</a>
+      </div>
+      <h1 class="game-title">Materi<br>Pembelajaran</h1>
+      <div class="game-subtitle">Provinsi Indonesia</div>
+    </div>
+
+    <div class="game-menu">
+      <a href="main/kompetensi/kompetensi.html" class="game-btn">
+        <span class="btn-icon">📚</span>
+        <span class="btn-text">Kompetensi</span>
+      </a>
+      
+      <a href="main/materi/materi.html" class="game-btn">
+        <span class="btn-icon">📖</span>
+        <span class="btn-text">Materi</span>
+      </a>
+      
+      <a href="main/peta/peta.html" class="game-btn">
+        <span class="btn-icon">🗺️</span>
+        <span class="btn-text">Peta</span>
+      </a>
+      
+      <a href="main/kuis/kuis.html" class="game-btn kuis-btn">
+        <span class="btn-icon">🎯</span>
+        <span class="btn-text">Kuis</span>
+      </a>
+      
+      <a href="games/game-menu/game.html" class="game-btn">
+        <span class="btn-icon">🎮</span>
+        <span class="btn-text">Game</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Custom Modal -->
+  <div id="customModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-icon" id="modalIcon"></div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <p class="modal-message" id="modalMessage"></p>
+      <button class="modal-btn" id="modalBtn">OK</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleDropdown() {
+      document.getElementById('dropdownMenu').classList.toggle('show');
+    }
+    
+    window.onclick = function(event) {
+      if (!event.target.matches('.profile-avatar')) {
+        const dropdown = document.getElementById('dropdownMenu');
+        if (dropdown && dropdown.classList.contains('show')) {
+          dropdown.classList.remove('show');
+        }
+      }
+    }
+    
+    async function checkSession() {
+      try {
+        const response = await fetch('api/auth/check-session.php');
+        const result = await response.json();
+        
+        if (result.success) {
+          document.getElementById('userInfo').style.display = 'block';
+          document.getElementById('authLinks').style.display = 'none';
+          document.getElementById('userName').textContent = result.data.username;
+          document.getElementById('userLevel').textContent = `Level ${result.data.level}`;
+        } else {
+          document.getElementById('userInfo').style.display = 'none';
+          document.getElementById('authLinks').style.display = 'block';
+        }
+      } catch (error) {
+        console.error('Session check failed');
+      }
+    }
+    
+    function showModal(type, title, message, callback) {
+      const modal = document.getElementById('customModal');
+      const modalIcon = document.getElementById('modalIcon');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalMessage = document.getElementById('modalMessage');
+      const modalBtn = document.getElementById('modalBtn');
+      const modalContent = modal.querySelector('.modal-content');
+      
+      modalTitle.textContent = title;
+      modalMessage.textContent = message;
+      
+      if (type === 'success') {
+        modalIcon.textContent = '✓';
+        modalContent.className = 'modal-content success';
+      } else {
+        modalIcon.textContent = '✗';
+        modalContent.className = 'modal-content error';
+      }
+      
+      modal.style.display = 'flex';
+      setTimeout(() => modal.classList.add('show'), 10);
+      
+      modalBtn.onclick = () => {
+        modal.classList.remove('show');
+        setTimeout(() => modal.style.display = 'none', 300);
+        if (callback) callback();
+      };
+    }
+    
+    async function logout() {
+      try {
+        await fetch('api/auth/logout.php');
+        localStorage.removeItem('user');
+        showModal('success', 'Logout Berhasil!', 'Sampai jumpa lagi!', () => {
+          window.location.href = 'auth/welcome/welcome.html';
+        });
+      } catch (error) {
+        showModal('error', 'Logout Gagal', 'Terjadi kesalahan.');
+      }
+    }
+    
+    checkSession();
+  </script>
+</body>
+</html>

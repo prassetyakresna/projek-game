@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Province Puzzle - Provinsi Indonesia</title>
+  <link rel="stylesheet" href="province-puzzle.css">
+</head>
+<body>
+  <div class="background-pattern"></div>
+  
+  <!-- Menu Awal -->
+  <div class="menu-container" id="menuContainer">
+    <div class="menu-content">
+      <h1 class="menu-title">🧩 Province Puzzle</h1>
+      <p class="menu-subtitle">Teka-teki Provinsi Indonesia</p>
+      <div class="difficulty-selector">
+        <h3>Pilih Tingkat Kesulitan</h3>
+        <button class="difficulty-btn easy" onclick="startGame('easy')">🟢 Mudah<span>5 Soal - 3 Hint</span></button>
+        <button class="difficulty-btn medium" onclick="startGame('medium')">🟡 Sedang<span>8 Soal - 2 Hint</span></button>
+        <button class="difficulty-btn hard" onclick="startGame('hard')">🔴 Sulit<span>10 Soal - 1 Hint</span></button>
+      </div>
+      <a href="../game-menu/game.html" class="menu-back-btn">← Kembali ke Menu</a>
+    </div>
+  </div>
+
+  <!-- Game Container -->
+  <div class="game-container" id="gameContainer" style="display: none;">
+    <div class="game-top-bar">
+      <button class="back-btn" onclick="backToMenu()">← Menu</button>
+      <div class="level-badge" id="levelBadge">MUDAH</div>
+    </div>
+    
+    <div class="game-header">
+      <h1>🧩 Province Puzzle</h1>
+      <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+        <span class="progress-text" id="progressText">0/5</span>
+      </div>
+    </div>
+    
+    <div class="game-stats">
+      <div class="stat-item">
+        <span class="stat-icon">⏱️</span>
+        <span class="stat-label">Waktu</span>
+        <span class="stat-value" id="timer">00:00</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon">⭐</span>
+        <span class="stat-label">Skor</span>
+        <span class="stat-value" id="score">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon">💡</span>
+        <span class="stat-label">Hint</span>
+        <span class="stat-value" id="hints">3</span>
+      </div>
+    </div>
+    
+    <div class="puzzle-list" id="puzzleList"></div>
+    
+    <div class="game-actions">
+      <button class="action-btn hint-btn" onclick="useHint()" id="hintBtn">
+        <span class="btn-icon">💡</span>
+        <span class="btn-text">Gunakan Hint</span>
+      </button>
+      <button class="action-btn check-btn" onclick="checkAnswers()">
+        <span class="btn-icon">✓</span>
+        <span class="btn-text">Cek Jawaban</span>
+      </button>
+    </div>
+    
+    <div id="result"></div>
+  </div>
+
+  <!-- Modal Hasil -->
+  <div class="modal" id="resultModal">
+    <div class="modal-content">
+      <div class="modal-icon" id="modalIcon">🎉</div>
+      <h2 id="modalTitle">Selamat!</h2>
+      <div class="modal-stats">
+        <div class="modal-stat">
+          <span class="modal-stat-label">Skor Akhir</span>
+          <span class="modal-stat-value" id="finalScore">0</span>
+        </div>
+        <div class="modal-stat">
+          <span class="modal-stat-label">Waktu</span>
+          <span class="modal-stat-value" id="finalTime">00:00</span>
+        </div>
+        <div class="modal-stat">
+          <span class="modal-stat-label">Akurasi</span>
+          <span class="modal-stat-value" id="accuracy">0%</span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="modal-btn primary" onclick="restartGame()">🔄 Main Lagi</button>
+        <button class="modal-btn secondary" onclick="backToMenu()">🏠 Menu Utama</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/game-tracker.js"></script>
+  <script src="province-puzzle.js"></script>
+  <script>
+    let gameTracker = new GameTracker(GAME_IDS['province-puzzle'], 'Province Puzzle');
+    
+    const originalRestartGame = window.restartGame;
+    window.restartGame = async function() {
+      const score = parseInt(document.getElementById('finalScore').textContent);
+      await gameTracker.saveScore(score, true);
+      gameTracker = new GameTracker(GAME_IDS['province-puzzle'], 'Province Puzzle');
+      originalRestartGame();
+    };
+  </script>
+</body>
+</html>

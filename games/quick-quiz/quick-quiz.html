@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Quiz - Provinsi Indonesia</title>
+  <link rel="stylesheet" href="quick-quiz.css">
+</head>
+<body>
+  <div class="background-pattern"></div>
+  <canvas id="particles"></canvas>
+  <div class="game-container">
+    <a href="../game-menu/game.html" class="back-btn">← Kembali</a>
+    <div class="game-header">
+      <h1>⚡ Quick Quiz</h1>
+      <p>Jawab pertanyaan secepat mungkin!</p>
+    </div>
+    <div class="game-stats">
+      <div class="stat-item">
+        <span class="stat-label">Waktu</span>
+        <span class="stat-value" id="timer">15</span>
+        <div class="timer-bar" id="timer-bar"></div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Skor</span>
+        <span class="stat-value" id="score">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Combo</span>
+        <span class="stat-value combo-value" id="combo">0x</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Soal</span>
+        <span class="stat-value" id="question-num">1/10</span>
+      </div>
+    </div>
+    <div class="progress-container">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <div class="question-container">
+      <div class="question-text" id="question"></div>
+      <button class="hint-btn" id="hint-btn" title="Gunakan Hint (1 tersisa)">💡</button>
+    </div>
+    <div class="quiz-options" id="options"></div>
+    <div class="powerups">
+      <button class="powerup-btn" id="freeze-time" title="Bekukan Waktu (1x)">⏸️</button>
+      <button class="powerup-btn" id="skip-question" title="Lewati Soal (1x)">⏭️</button>
+    </div>
+  </div>
+  <div class="combo-popup" id="combo-popup"></div>
+  <div class="score-popup" id="score-popup"></div>
+  <script src="../../js/game-tracker.js"></script>
+  <script src="quick-quiz.js"></script>
+  <script>
+    let gameTracker = new GameTracker(GAME_IDS['quick-quiz'], 'Quick Quiz');
+  </script>
+</body>
+</html>

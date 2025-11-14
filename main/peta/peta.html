@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Peta Indonesia Interaktif - 38 Provinsi</title>
+  <link rel="stylesheet" href="peta.css">
+</head>
+
+<body>
+  <header>
+    <button class="home-button" onclick="window.location.href='../../index.html'">Kembali ke Beranda</button>
+    <h1>Peta Indonesia Interaktif - 38 Provinsi</h1>
+  </header>
+
+  <div class="map-container">
+    <p style="text-align: center; font-size: 16px; color: #5a4a3a; margin-bottom: 15px;">
+      <strong>Klik pada provinsi di peta untuk melihat informasi</strong>
+    </p>
+
+    <div class="search-container">
+      <input type="text" id="provinceSearch" placeholder="Cari provinsi...">
+    </div>
+
+    <!-- Sisipkan SVG Peta Indonesia -->
+    <div class="map-wrapper">
+      <img src="../../images/Peta_provinsi_Indonesia.png" alt="Background" class="map-background">
+      <object id="indonesia-map" type="image/svg+xml" data="../../images/Peta_provinsi_Indonesia.svg">
+        Peta tidak dapat dimuat. Pastikan file SVG ada di folder yang sama.
+      </object>
+    </div>
+  </div>
+
+  <!-- Modal Popup -->
+  <div id="provinceModal" class="modal">
+    <div class="modal-content">
+      <span class="close">×</span>
+      <div class="province-info" id="provinceInfo">
+        <!-- Konten akan diisi oleh JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Peta Indonesia Interaktif - 38 Provinsi | Data diperbarui Juni 2025
+  </footer>
+
+  <script>
+    // Data lengkap 38 provinsi di Indonesia (2025)
+    const provincesData = {
+      "Aceh": {
+        name: "Aceh",
+        capital: "Banda Aceh",
+        population: "5.512.100 (2025)",
+        area: "57.956 km²",
+        density: "95 jiwa/km²",
+        governor: "Achmad Marzuki",
+        timezone: "WIB (UTC+7)",
+        suku: "Aceh, Gayo, Alas, Tamiang, Singkil",
+        bahasa: "Aceh, Gayo, Indonesia",
+        agama: "Islam (98.2%), Kristen (1.5%)",
+        kuliner: "Mie Aceh, Kuah Pliek U, Ayam Tangkap, Kopi Gayo, Timphan",
+        wisata: "Masjid Raya Baiturrahman, Pantai Lampuuk, Pulau Weh, Museum Tsunami, Gunung Leuser",
+        ekonomi: "Minyak & Gas, Pertanian (Kopi, Kelapa Sawit), Perikanan, Pariwisata",
+        pdrb: "Rp 165,8 Triliun (2024)",
+        description: "Aceh adalah provinsi paling barat di Indonesia yang dikenal dengan julukan 'Serambi Mekkah'. Daerah ini memiliki otonomi khusus dan menerapkan sebagian hukum syariah Islam. Aceh memiliki sejarah panjang sebagai kerajaan maritim dan pusat penyebaran Islam di Nusantara.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Masjid_Raya_Baiturrahman%2C_Banda_Aceh.jpg/640px-Masjid_Raya_Baiturrahman%2C_Banda_Aceh.jpg"
+      },
+      "Sumatera Utara": {
+        name: "Sumatera Utara",
+        capital: "Medan",
+        population: "15.432.800 (2025)",
+        area: "72.981 km²",
+        density: "211 jiwa/km²",
+        governor: "Bobby Nasution",
+        timezone: "WIB (UTC+7)",
+        suku: "Batak (Toba, Karo, Mandailing, Simalungun, Pakpak), Melayu, Nias, Jawa",
+        bahasa: "Batak, Melayu, Nias, Indonesia",
+        agama: "Islam (58.5%), Kristen Protestan (34.5%), Katolik (4.8%)",
+        kuliner: "Saksang, Arsik, Babi Panggang Karo, Mie Gomak, Bika Ambon",
+        wisata: "Danau Toba, Pulau Samosir, Istana Maimun, Bukit Lawang, Air Terjun Sipiso-piso",
+        ekonomi: "Perkebunan (Kelapa Sawit, Karet), Industri, Perdagangan, Pariwisata",
+        pdrb: "Rp 721,4 Triliun (2024)",
+        description: "Sumatera Utara adalah provinsi dengan populasi terbesar ke-4 di Indonesia. Memiliki Danau Toba sebagai destinasi wisata utama dan danau vulkanik terbesar di dunia. Medan sebagai ibu kota adalah kota terbesar ketiga di Indonesia.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Samosir_Island%2C_Lake_Toba%2C_Sumatra%2C_Indonesia.jpg/640px-Samosir_Island%2C_Lake_Toba%2C_Sumatra%2C_Indonesia.jpg"
+      },
+      "Sumatera Barat": {
+        name: "Sumatera Barat",
+        capital: "Padang",
+        population: "5.752.400 (2025)",
+        area: "42.013 km²",
+        density: "137 jiwa/km²",
+        governor: "Mahyeldi Ansharullah",
+        timezone: "WIB (UTC+7)",
+        suku: "Minangkabau, Mentawai",
+        bahasa: "Minangkabau, Mentawai, Indonesia",
+        agama: "Islam (97.4%), Kristen (2.3%)",
+        kuliner: "Rendang, Sate Padang, Gulai, Dendeng Balado, Keripik Sanjai",
+        wisata: "Jam Gadang, Ngarai Sianok, Kepulauan Mentawai, Pantai Carocok, Istana Pagaruyung",
+        ekonomi: "Pertanian, Perkebunan, Perikanan, Pariwisata, Perdagangan",
+        pdrb: "Rp 234,7 Triliun (2024)",
+        description: "Sumatera Barat dikenal dengan budaya Minangkabau yang kental dan rumah gadang. Rendang dari Padang merupakan masakan terenak di dunia versi CNN. Sistem matrilineal masih kuat diterapkan dalam masyarakat Minangkabau.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Rumah_gadang.jpg/640px-Rumah_gadang.jpg"
+      },
+      "Riau": {
+        name: "Riau",
+        capital: "Pekanbaru",
+        population: "6.971.300 (2025)",
+        area: "87.024 km²",
+        density: "80 jiwa/km²",
+        governor: "Syamsuar",
+        timezone: "WIB (UTC+7)",
+        suku: "Melayu, Minangkabau, Batak, Jawa",
+        bahasa: "Melayu Riau, Indonesia",
+        agama: "Islam (87.5%), Kristen (10.2%), Buddha (1.8%)",
+        kuliner: "Gulai Belacan, Ikan Patin, Lempuk Durian, Bolu Kemojo, Asam Pedas",
+        wisata: "Masjid Agung An-Nur, Alam Mayang, Danau Buatan Lembah Sari, Taman Rekreasi Alam Mayang",
+        ekonomi: "Minyak & Gas Bumi, Perkebunan Kelapa Sawit, Industri, Kehutanan",
+        pdrb: "Rp 724,3 Triliun (2024)",
+        description: "Riau merupakan salah satu provinsi terkaya di Indonesia karena sumber daya alamnya, terutama minyak bumi dan kelapa sawit. Pekanbaru adalah pusat ekonomi dan perdagangan di Sumatera bagian tengah.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Jembatan_Siak_III_Pekanbaru.jpg/640px-Jembatan_Siak_III_Pekanbaru.jpg"
+      },
+      "Kepulauan Riau": {
+        name: "Kepulauan Riau",
+        capital: "Tanjung Pinang",
+        population: "2.463.600 (2025)",
+        area: "8.202 km²",
+        density: "300 jiwa/km²",
+        governor: "Ansar Ahmad",
+        timezone: "WIB (UTC+7)",
+        suku: "Melayu, Tionghoa, Jawa, Batak",
+        bahasa: "Melayu Kepulauan, Indonesia, Mandarin",
+        agama: "Islam (79.8%), Buddha (13.2%), Kristen (6.5%)",
+        kuliner: "Gong-Gong, Otak-Otak, Luti Gendang, Gonggong Sambal, Sup Ikan Batam",
+        wisata: "Jembatan Barelang, Pulau Penyengat, Pantai Trikora, Vihara Ksitigarbha Bodhisattva",
+        ekonomi: "Industri Manufaktur, Galangan Kapal, Pariwisata, Perdagangan Internasional",
+        pdrb: "Rp 238,5 Triliun (2024)",
+        description: "Kepulauan Riau terdiri dari ribuan pulau dan berbatasan langsung dengan Singapura dan Malaysia. Batam adalah kota utama dengan pertumbuhan ekonomi yang pesat sebagai kawasan ekonomi khusus dan free trade zone.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Barelang_Bridge%2C_Batam%2C_Indonesia.jpg/640px-Barelang_Bridge%2C_Batam%2C_Indonesia.jpg"
+      },
+      "Jambi": {
+        name: "Jambi",
+        capital: "Jambi",
+        population: "3.703.700 (2025)",
+        area: "50.058 km²",
+        density: "74 jiwa/km²",
+        governor: "Al Haris",
+        timezone: "WIB (UTC+7)",
+        suku: "Melayu Jambi, Kerinci, Batin, Kubu (Anak Dalam)",
+        bahasa: "Melayu Jambi, Kerinci, Indonesia",
+        agama: "Islam (95.8%), Kristen (2.5%), Buddha (1.3%)",
+        kuliner: "Gulai Ikan Patin, Tempoyak, Gulai Tepek Ikan, Kue Padamaran, Dodol Durian",
+        wisata: "Candi Muaro Jambi, Danau Kerinci, Taman Nasional Kerinci Seblat, Danau Gunung Tujuh",
+        ekonomi: "Perkebunan (Kelapa Sawit, Karet), Pertambangan Batubara, Kehutanan",
+        pdrb: "Rp 243,8 Triliun (2024)",
+        description: "Jambi adalah rumah bagi Suku Anak Dalam dan memiliki Candi Muaro Jambi sebagai kompleks candi terluas di Indonesia. Provinsi ini memiliki sejarah panjang sebagai bekas Kerajaan Melayu kuno.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Candi_Muaro_Jambi.jpg/640px-Candi_Muaro_Jambi.jpg"
+      },
+      "Sumatera Selatan": {
+        name: "Sumatera Selatan",
+        capital: "Palembang",
+        population: "8.830.100 (2025)",
+        area: "91.592 km²",
+        density: "96 jiwa/km²",
+        governor: "Herman Deru",
+        timezone: "WIB (UTC+7)",
+        suku: "Palembang, Komering, Ogan, Semendo, Musi",
+        bahasa: "Palembang, Komering, Indonesia",
+        agama: "Islam (92.3%), Kristen (4.2%), Buddha (2.8%)",
+        kuliner: "Pempek, Tekwan, Model, Laksan, Kemplang, Pindang Patin",
+        wisata: "Jembatan Ampera, Masjid Agung Palembang, Pulau Kemaro, Museum Balaputera Dewa",
+        ekonomi: "Minyak & Gas, Perkebunan, Pertambangan Batubara, Perikanan",
+        pdrb: "Rp 478,9 Triliun (2024)",
+        description: "Sumatera Selatan dikenal dengan Sungai Musi dan Jembatan Ampera. Palembang adalah kota tertua di Indonesia dan pernah menjadi ibu kota Kerajaan Sriwijaya yang berjaya pada abad ke-7 hingga ke-13.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Jembatan_Ampera_dari_menara_air_Palembang.jpg/640px-Jembatan_Ampera_dari_menara_air_Palembang.jpg"
+      },
+      "Kepulauan Bangka Belitung": {
+        name: "Kepulauan Bangka Belitung",
+        capital: "Pangkal Pinang",
+        population: "1.553.600 (2025)",
+        area: "16.424 km²",
+        density: "95 jiwa/km²",
+        governor: "Erzaldi Rosman",
+        timezone: "WIB (UTC+7)",
+        suku: "Melayu Bangka, Tionghoa, Jawa",
+        bahasa: "Melayu Bangka, Hakka, Indonesia",
+        agama: "Islam (85.2%), Buddha (8.5%), Kristen (5.8%)",
+        kuliner: "Mie Belitung, Lempah Kuning, Gangan, Rusip, Kemplang",
+        wisata: "Pantai Tanjung Tinggi, Pulau Lengkuas, Danau Kaolin, Pantai Parai Tenggiri",
+        ekonomi: "Pertambangan Timah, Perikanan, Pariwisata, Perkebunan Lada",
+        pdrb: "Rp 68,4 Triliun (2024)",
+        description: "Provinsi kepulauan ini terkenal dengan pantai-pantai indahnya seperti Pantai Pasir Padi dan hasil timahnya. Bangka Belitung menjadi lokasi syuting film Laskar Pelangi yang terkenal.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Pantai_Pasir_Padi%2C_Bangka.jpg/640px-Pantai_Pasir_Padi%2C_Bangka.jpg"
+      },
+      "Bengkulu": {
+        name: "Bengkulu",
+        capital: "Bengkulu",
+        population: "2.101.400 (2025)",
+        area: "19.919 km²",
+        density: "105 jiwa/km²",
+        governor: "Rohidin Mersyah",
+        timezone: "WIB (UTC+7)",
+        suku: "Rejang, Serawai, Lembak, Pekal",
+        bahasa: "Rejang, Serawai, Indonesia",
+        agama: "Islam (97.5%), Kristen (1.8%)",
+        kuliner: "Pendap, Bagar Hiu, Lempok Durian, Kue Tat, Bubur Pedas",
+        wisata: "Benteng Marlborough, Pantai Panjang, Danau Dendam Tak Sudah, Rafflesia Sanctuary",
+        ekonomi: "Pertanian, Perkebunan (Kelapa Sawit, Karet), Perikanan, Kehutanan",
+        pdrb: "Rp 67,2 Triliun (2024)",
+        description: "Bengkulu memiliki Taman Nasional Kerinci Seblat dan bunga Rafflesia arnoldii sebagai bunga terbesar di dunia. Bengkulu pernah menjadi tempat pengasingan Soekarno pada masa kolonial Belanda.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Fort_Marlborough%2C_Bengkulu%2C_Indonesia.jpg/640px-Fort_Marlborough%2C_Bengkulu%2C_Indonesia.jpg"
+      },
+      "Lampung": {
+        name: "Lampung",
+        capital: "Bandar Lampung",
+        population: "8.569.800 (2025)",
+        area: "34.624 km²",
+        density: "247 jiwa/km²",
+        governor: "Arinal Djunaidi",
+        timezone: "WIB (UTC+7)",
+        suku: "Lampung, Jawa, Sunda, Bali",
+        bahasa: "Lampung, Jawa, Indonesia",
+        agama: "Islam (95.2%), Kristen (2.5%), Hindu (1.8%)",
+        kuliner: "Seruit, Pindang Patin, Tempoyak, Kemplang, Geguduh",
+        wisata: "Taman Nasional Way Kambas, Krakatau, Pantai Mutun, Pahawang Island",
+        ekonomi: "Perkebunan (Kopi, Kelapa Sawit), Pertanian, Perikanan, Industri",
+        pdrb: "Rp 356,8 Triliun (2024)",
+        description: "Lampung merupakan gerbang utama dari Sumatera ke Jawa melalui Pelabuhan Bakauheni. Memiliki Taman Nasional Way Kambas yang terkenal dengan sekolah gajahnya dan Gunung Krakatau yang legendaris.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Krakatau_Lighthouse.jpg/640px-Krakatau_Lighthouse.jpg"
+      },
+      "Banten": {
+        name: "Banten",
+        capital: "Serang",
+        population: "12.302.700 (2025)",
+        area: "9.663 km²",
+        density: "1.273 jiwa/km²",
+        governor: "Andra Soni",
+        timezone: "WIB (UTC+7)",
+        suku: "Sunda, Jawa, Betawi, Banten",
+        bahasa: "Sunda, Jawa, Betawi, Indonesia",
+        agama: "Islam (95.7%), Kristen (2.8%), Buddha (0.8%)",
+        kuliner: "Sate Bandeng, Rabeg, Pasung, Angeun Lada, Ketan Bintul",
+        wisata: "Pantai Anyer, Tanjung Lesung, Ujung Kulon, Pulau Umang, Masjid Agung Banten",
+        ekonomi: "Industri Manufaktur, Perdagangan, Pariwisata, Perikanan",
+        pdrb: "Rp 612,5 Triliun (2024)",
+        description: "Banten memiliki banyak destinasi wisata seperti Anyer dan Tanjung Lesung. Pelabuhan Merak adalah penghubung utama antara Jawa dan Sumatera. Taman Nasional Ujung Kulon adalah habitat terakhir Badak Jawa.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Masjid_Agung_Banten.jpg/640px-Masjid_Agung_Banten.jpg"
+      },
+      "Jawa Barat": {
+        name: "Jawa Barat",
+        capital: "Bandung",
+        population: "50.394.900 (2025)",
+        area: "35.378 km²",
+        density: "1.424 jiwa/km²",
+        governor: "Ridwan Kamil",
+        timezone: "WIB (UTC+7)",
+        suku: "Sunda, Jawa, Betawi, Cirebon",
+        bahasa: "Sunda, Jawa, Indonesia",
+        agama: "Islam (97.5%), Kristen (1.8%)",
+        kuliner: "Batagor, Siomay, Nasi Timbel, Peuyeum, Surabi, Karedok",
+        wisata: "Tangkuban Perahu, Kawah Putih, Gedung Sate, Trans Studio Bandung, Pantai Pangandaran",
+        ekonomi: "Industri Tekstil, Pertanian, Pariwisata, Perdagangan, Teknologi",
+        pdrb: "Rp 2.145,6 Triliun (2024)",
+        description: "Provinsi dengan populasi terbesar di Indonesia. Bandung dikenal sebagai Paris van Java dengan wisata kuliner dan fashionnya. Jawa Barat memiliki kontribusi ekonomi terbesar kedua setelah DKI Jakarta.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Gedung_Sate_Bandung.jpg/640px-Gedung_Sate_Bandung.jpg"
+      },
+      "DKI Jakarta": {
+        name: "DKI Jakarta",
+        capital: "Jakarta",
+        population: "10.822.900 (2025)",
+        area: "664 km²",
+        density: "16.300 jiwa/km²",
+        governor: "Pramono Anung",
+        timezone: "WIB (UTC+7)",
+        suku: "Betawi, Jawa, Sunda, Batak, Minang, Tionghoa",
+        bahasa: "Betawi, Indonesia",
+        agama: "Islam (85.4%), Kristen (9.5%), Buddha (3.5%), Hindu (1.2%)",
+        kuliner: "Kerak Telor, Soto Betawi, Gado-Gado, Nasi Uduk, Bir Pletok",
+        wisata: "Monas, Kota Tua, Ancol, Taman Mini Indonesia Indah, Museum Nasional",
+        ekonomi: "Jasa Keuangan, Perdagangan, Industri, Teknologi Informasi, Pariwisata",
+        pdrb: "Rp 3.147,2 Triliun (2024)",
+        description: "Ibu kota Indonesia dan pusat pemerintahan, bisnis, dan keuangan. Jakarta adalah kota metropolitan dengan berbagai budaya dan kuliner. Sebagai pusat ekonomi nasional, Jakarta menyumbang sekitar 17% dari PDB Indonesia.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Monumen_Nasional_Jakarta.jpg/640px-Monumen_Nasional_Jakarta.jpg"
+      },
+      "Jawa Tengah": {
+        name: "Jawa Tengah",
+        capital: "Semarang",
+        population: "37.763.000 (2025)",
+        area: "32.801 km²",
+        density: "1.151 jiwa/km²",
+        governor: "Andika Perkasa",
+        timezone: "WIB (UTC+7)",
+        suku: "Jawa, Sunda, Tionghoa",
+        bahasa: "Jawa, Indonesia",
+        agama: "Islam (96.5%), Kristen (2.5%), Katolik (0.7%)",
+        kuliner: "Lumpia Semarang, Gudeg, Soto Kudus, Wingko Babat, Tahu Gimbal",
+        wisata: "Candi Borobudur, Candi Prambanan, Keraton Solo, Lawang Sewu, Dieng Plateau",
+        ekonomi: "Industri Manufaktur, Pertanian, Perdagangan, Pariwisata, Tekstil",
+        pdrb: "Rp 1.987,4 Triliun (2024)",
+        description: "Jawa Tengah memiliki banyak warisan budaya seperti Candi Borobudur dan Prambanan yang merupakan Situs Warisan Dunia UNESCO. Kota Solo dan Semarang adalah pusat budaya Jawa dengan tradisi yang masih kental.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Borobudur_Nothwest_view.jpg/640px-Borobudur_Nothwest_view.jpg"
+      },
+      "DI Yogyakarta": {
+        name: "DI Yogyakarta",
+        capital: "Yogyakarta",
+        population: "3.918.900 (2025)",
+        area: "3.133 km²",
+        density: "1.251 jiwa/km²",
+        governor: "Sri Sultan Hamengku Buwono X",
+        timezone: "WIB (UTC+7)",
+        suku: "Jawa",
+        bahasa: "Jawa, Indonesia",
+        agama: "Islam (92.3%), Kristen (5.2%), Katolik (2.1%)",
+        kuliner: "Gudeg, Bakpia, Yangko, Wedang Ronde, Sate Klatak",
+        wisata: "Keraton Yogyakarta, Malioboro, Pantai Parangtritis, Candi Prambanan, Goa Pindul",
+        ekonomi: "Pariwisata, Pendidikan, Kerajinan, Perdagangan, Industri Kreatif",
+        pdrb: "Rp 156,8 Triliun (2024)",
+        description: "Daerah Istimewa Yogyakarta masih mempertahankan sistem kerajaan dengan Sultan sebagai gubernur. Pusat budaya Jawa dan pendidikan dengan banyak universitas ternama. Yogyakarta adalah satu-satunya monarki di Indonesia.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Taman_Sari_Water_Castle_2019_07.jpg/640px-Taman_Sari_Water_Castle_2019_07.jpg"
+      },
+      "Jawa Timur": {
+        name: "Jawa Timur",
+        capital: "Surabaya",
+        population: "41.957.000 (2025)",
+        area: "47.800 km²",
+        density: "878 jiwa/km²",
+        governor: "Khofifah Indar Parawansa",
+        timezone: "WIB (UTC+7)",
+        suku: "Jawa, Madura, Osing, Tengger",
+        bahasa: "Jawa, Madura, Indonesia",
+        agama: "Islam (96.5%), Kristen (2.1%), Hindu (0.8%)",
+        kuliner: "Rawon, Rujak Cingur, Soto Lamongan, Tahu Tek, Lontong Balap",
+        wisata: "Gunung Bromo, Kawah Ijen, Taman Safari Prigen, Pantai Malang Selatan, Trowulan",
+        ekonomi: "Industri Manufaktur, Pertanian, Perikanan, Perdagangan, Pariwisata",
+        pdrb: "Rp 2.345,7 Triliun (2024)",
+        description: "Provinsi dengan ekonomi terbesar kedua di Indonesia. Memiliki Gunung Bromo dan Pulau Madura dengan budaya karapan sapi. Surabaya adalah kota terbesar kedua di Indonesia dan pusat perdagangan Jawa Timur.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Mount_Bromo%2C_East_Java%2C_Indonesia.JPG/640px-Mount_Bromo%2C_East_Java%2C_Indonesia.JPG"
+      },
+      "Bali": {
+        name: "Bali",
+        capital: "Denpasar",
+        population: "4.449.200 (2025)",
+        area: "5.780 km²",
+        density: "770 jiwa/km²",
+        governor: "Wayan Koster",
+        timezone: "WITA (UTC+8)",
+        suku: "Bali, Jawa",
+        bahasa: "Bali, Indonesia",
+        agama: "Hindu (86.9%), Islam (10.1%), Kristen (2.3%)",
+        kuliner: "Babi Guling, Lawar, Sate Lilit, Bebek Betutu, Jaja Bali",
+        wisata: "Tanah Lot, Uluwatu, Ubud, Kuta Beach, Tegallalang Rice Terrace",
+        ekonomi: "Pariwisata, Pertanian, Kerajinan, Perdagangan, Industri Kreatif",
+        pdrb: "Rp 267,3 Triliun (2024)",
+        description: "Destinasi wisata utama Indonesia dengan budaya Hindu yang kental. Dikenal dengan pantai, sawah terasering, dan upacara adatnya. Bali menerima jutaan wisatawan mancanegara setiap tahunnya.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Tanah_Lot_2019.jpg/640px-Tanah_Lot_2019.jpg"
+      },
+      "Nusa Tenggara Barat": {
+        name: "Nusa Tenggara Barat",
+        capital: "Mataram",
+        population: "5.513.900 (2025)",
+        area: "18.572 km²",
+        density: "297 jiwa/km²",
+        governor: "Zulkieflimansyah",
+        timezone: "WITA (UTC+8)",
+        suku: "Sasak, Sumbawa, Bima, Dompu",
+        bahasa: "Sasak, Sumbawa, Bima, Indonesia",
+        agama: "Islam (96.4%), Hindu (2.2%), Kristen (1.1%)",
+        kuliner: "Ayam Taliwang, Plecing Kangkung, Sate Bulayak, Bebalung, Sepat",
+        wisata: "Gunung Rinjani, Gili Trawangan, Pantai Senggigi, Pink Beach, Air Terjun Sendang Gile",
+        ekonomi: "Pariwisata, Pertanian, Perikanan, Pertambangan, Peternakan",
+        pdrb: "Rp 134,5 Triliun (2024)",
+        description: "Memiliki Pulau Lombok dengan Gunung Rinjani dan Pulau Sumbawa. Gili Trawangan adalah destinasi wisata populer. Lombok menjadi alternatif wisata setelah Bali dengan keindahan alam yang menakjubkan.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Segara_Anak_Lake%2C_Mount_Rinjani%2C_Lombok%2C_Indonesia.jpg/640px-Segara_Anak_Lake%2C_Mount_Rinjani%2C_Lombok%2C_Indonesia.jpg"
+      },
+      "Nusa Tenggara Timur": {
+        name: "Nusa Tenggara Timur",
+        capital: "Kupang",
+        population: "5.575.600 (2025)",
+        area: "48.718 km²",
+        density: "114 jiwa/km²",
+        governor: "Viktor Bungtilu Laiskodat",
+        timezone: "WITA (UTC+8)",
+        suku: "Timor, Flores, Sumba, Alor, Rote",
+        bahasa: "Kupang, Flores, Sumba, Indonesia",
+        agama: "Katolik (54.6%), Protestan (35.3%), Islam (8.3%)",
+        kuliner: "Se'i, Jagung Bose, Ikan Kuah Asam, Kolo, Sambal Lu'at",
+        wisata: "Pulau Komodo, Danau Kelimutu, Pink Beach, Wae Rebo, Pantai Koka",
+        ekonomi: "Pertanian, Peternakan, Perikanan, Pariwisata, Pertambangan",
+        pdrb: "Rp 78,9 Triliun (2024)",
+        description: "Terkenal dengan Pulau Komodo yang memiliki hewan purba Komodo dan merupakan Situs Warisan Dunia UNESCO. Memiliki banyak pulau kecil dengan keindahan alam bawah laut dan budaya yang beragam.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Komodo_dragon_with_tongue.jpg/640px-Komodo_dragon_with_tongue.jpg"
+      },
+      "Kalimantan Barat": {
+        name: "Kalimantan Barat",
+        capital: "Pontianak",
+        population: "5.651.200 (2025)",
+        area: "147.307 km²",
+        density: "38 jiwa/km²",
+        governor: "Sutarmidji",
+        timezone: "WIB (UTC+7)",
+        suku: "Dayak, Melayu, Tionghoa, Jawa, Madura",
+        bahasa: "Dayak, Melayu, Hakka, Indonesia",
+        agama: "Islam (58.5%), Katolik (21.2%), Buddha (9.8%), Protestan (8.5%)",
+        kuliner: "Bubur Pedas, Pengkang, Chai Kwe, Mie Sagu, Tempoyak",
+        wisata: "Tugu Khatulistiwa, Taman Nasional Gunung Palung, Danau Sentarum, Keraton Kadriah",
+        ekonomi: "Perkebunan (Kelapa Sawit, Karet), Pertambangan, Kehutanan, Perikanan",
+        pdrb: "Rp 245,8 Triliun (2024)",
+        description: "Memiliki garis khatulistiwa yang melewati kota Pontianak. Hutan tropis yang luas dan kehidupan suku Dayak dengan budaya yang kaya. Pontianak adalah kota terbesar di Kalimantan Barat.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Kapuas_River_in_Pontianak.jpg/640px-Kapuas_River_in_Pontianak.jpg"
+      },
+      "Kalimantan Tengah": {
+        name: "Kalimantan Tengah",
+        capital: "Palangkaraya",
+        population: "2.796.400 (2025)",
+        area: "153.565 km²",
+        density: "18 jiwa/km²",
+        governor: "Sugianto Sabran",
+        timezone: "WIB (UTC+7)",
+        suku: "Dayak (Ngaju, Ot Danum, Ma'anyan), Banjar, Jawa",
+        bahasa: "Dayak Ngaju, Banjar, Indonesia",
+        agama: "Islam (72.3%), Kristen Protestan (16.8%), Hindu (10.6%)",
+        kuliner: "Juhu Singkah, Patin Bakar, Wadi, Kalumpe, Papeda",
+        wisata: "Taman Nasional Tanjung Puting, Bukit Tangkiling, Danau Tahai, Museum Balanga",
+        ekonomi: "Perkebunan (Kelapa Sawit), Pertambangan, Kehutanan, Perikanan",
+        pdrb: "Rp 156,4 Triliun (2024)",
+        description: "Provinsi dengan hutan hujan tropis terbesar di Indonesia. Ibu kota Palangkaraya pernah diusulkan sebagai ibu kota baru Indonesia oleh Presiden Soekarno. Taman Nasional Tanjung Puting adalah habitat orangutan.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Taman_Indonesia_Kaya%2C_Palangkaraya.jpg/640px-Taman_Indonesia_Kaya%2C_Palangkaraya.jpg"
+      },
+      "Kalimantan Selatan": {
+        name: "Kalimantan Selatan",
+        capital: "Banjarmasin",
+        population: "4.389.900 (2025)",
+        area: "38.744 km²",
+        density: "113 jiwa/km²",
+        governor: "Sahbirin Noor",
+        timezone: "WITA (UTC+8)",
+        suku: "Banjar, Dayak (Meratus), Jawa",
+        bahasa: "Banjar, Indonesia",
+        agama: "Islam (96.8%), Kristen (2.1%), Hindu (0.8%)",
+        kuliner: "Soto Banjar, Ketupat Kandangan, Apam, Wadai, Ikan Patin Masak Habang",
+        wisata: "Pasar Terapung, Pulau Kembang, Masjid Sultan Suriansyah, Loksado, Danau Seran",
+        ekonomi: "Pertambangan Batubara, Perkebunan, Perikanan, Perdagangan",
+        pdrb: "Rp 145,7 Triliun (2024)",
+        description: "Dikenal dengan pasar apung di Sungai Barito yang menjadi ikon wisata. Memiliki hutan bakau dan lahan basah yang luas. Banjarmasin dijuluki Kota Seribu Sungai.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Loksado%2C_South_Kalimantan.jpg/640px-Loksado%2C_South_Kalimantan.jpg"
+      },
+      "Kalimantan Timur": {
+        name: "Kalimantan Timur",
+        capital: "Samarinda",
+        population: "3.952.400 (2025)",
+        area: "129.067 km²",
+        density: "31 jiwa/km²",
+        governor: "Isran Noor",
+        timezone: "WITA (UTC+8)",
+        suku: "Dayak (Kenyah, Kayan, Bahau), Kutai, Banjar, Bugis",
+        bahasa: "Kutai, Banjar, Indonesia",
+        agama: "Islam (86.4%), Kristen Protestan (9.2%), Katolik (3.5%)",
+        kuliner: "Amplang, Gence Ruan, Sate Payau, Nasi Bekepor, Sambal Raja",
+        wisata: "Pulau Derawan, Danau Labuan Cermin, Hutan Wehea, Masjid Islamic Center",
+        ekonomi: "Pertambangan (Batubara, Minyak, Gas), Perkebunan, Kehutanan",
+        pdrb: "Rp 687,5 Triliun (2024)",
+        description: "Kaya akan sumber daya alam seperti minyak, gas, dan batubara. Memiliki Hutan Wehea yang dilindungi dan Pulau Derawan dengan keindahan bawah laut. Ibu kota baru Indonesia (IKN Nusantara) sedang dibangun di wilayah ini.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Samarinda_Skyline.jpg/640px-Samarinda_Skyline.jpg"
+      },
+      "Kalimantan Utara": {
+        name: "Kalimantan Utara",
+        capital: "Tanjung Selor",
+        population: "741.600 (2025)",
+        area: "72.275 km²",
+        density: "10 jiwa/km²",
+        governor: "Zainal Arifin Paliwang",
+        timezone: "WITA (UTC+8)",
+        suku: "Dayak (Tidung, Bulungan), Banjar, Bugis, Jawa",
+        bahasa: "Tidung, Banjar, Indonesia",
+        agama: "Islam (87.5%), Kristen Protestan (8.2%), Katolik (3.5%)",
+        kuliner: "Nasi Bogana, Kepiting Soka, Ikan Juaro, Sambal Gami, Amplang",
+        wisata: "Taman Nasional Kayan Mentarang, Pulau Bunyu, Air Terjun Labanan, Danau Aco",
+        ekonomi: "Pertambangan Batubara, Perkebunan Kelapa Sawit, Perikanan, Kehutanan",
+        pdrb: "Rp 98,7 Triliun (2024)",
+        description: "Provinsi termuda di Indonesia (dibentuk 2012). Berbatasan langsung dengan Malaysia dan memiliki Taman Nasional Kayan Mentarang yang kaya akan keanekaragaman hayati. Tarakan adalah kota terbesar di provinsi ini.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Tanjung_Selor_from_air.jpg/640px-Tanjung_Selor_from_air.jpg"
+      },
+      "Sulawesi Utara": {
+        name: "Sulawesi Utara",
+        capital: "Manado",
+        population: "2.712.700 (2025)",
+        area: "13.852 km²",
+        density: "196 jiwa/km²",
+        governor: "Olly Dondokambey",
+        timezone: "WITA (UTC+8)",
+        suku: "Minahasa, Sangihe, Talaud, Bolaang Mongondow",
+        bahasa: "Manado, Minahasa, Indonesia",
+        agama: "Kristen Protestan (64.5%), Islam (31.5%), Katolik (3.2%)",
+        kuliner: "Tinutuan (Bubur Manado), Rica-Rica, Cakalang Fufu, Panada, Klapertart",
+        wisata: "Taman Nasional Bunaken, Pulau Lembeh, Danau Tondano, Gunung Lokon, Tangkoko",
+        ekonomi: "Perikanan, Pertanian (Kelapa, Pala), Pariwisata, Perdagangan",
+        pdrb: "Rp 134,8 Triliun (2024)",
+        description: "Terkenal dengan Bunaken sebagai destinasi menyelam terbaik di dunia. Memiliki Gunung Lokon dan Gunung Mahawu yang aktif. Manado adalah kota dengan mayoritas penduduk Kristen terbesar di Indonesia.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Bunaken_Island.jpg/640px-Bunaken_Island.jpg"
+      },
+      "Gorontalo": {
+        name: "Gorontalo",
+        capital: "Gorontalo",
+        population: "1.222.800 (2025)",
+        area: "11.257 km²",
+        density: "109 jiwa/km²",
+        governor: "Rusli Habibie",
+        timezone: "WITA (UTC+8)",
+        suku: "Gorontalo, Suwawa, Atinggola",
+        bahasa: "Gorontalo, Indonesia",
+        agama: "Islam (97.2%), Kristen (2.5%)",
+        kuliner: "Binte Biluhuta, Ilabulo, Milu Siram, Tunu Kiki, Lalampa",
+        wisata: "Benteng Otanaha, Danau Limboto, Pantai Olele, Pulau Saronde, Taman Nasional Bogani",
+        ekonomi: "Pertanian (Jagung), Perikanan, Perkebunan, Pariwisata",
+        pdrb: "Rp 34,5 Triliun (2024)",
+        description: "Memiliki Taman Nasional Bogani Nani Wartabone dengan keanekaragaman hayati yang tinggi. Dikenal dengan budaya 'Moluo' atau gotong royong yang masih kuat. Gorontalo adalah penghasil jagung terbesar di Sulawesi.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Otanaha_Fort.jpg/640px-Otanaha_Fort.jpg"
+      },
+      "Sulawesi Tengah": {
+        name: "Sulawesi Tengah",
+        capital: "Palu",
+        population: "3.106.000 (2025)",
+        area: "61.841 km²",
+        density: "50 jiwa/km²",
+        governor: "Rusdy Mastura",
+        timezone: "WITA (UTC+8)",
+        suku: "Kaili, Kulawi, Lore, Pamona, Mori",
+        bahasa: "Kaili, Pamona, Indonesia",
+        agama: "Islam (76.5%), Kristen Protestan (17.8%), Katolik (4.2%)",
+        kuliner: "Kaledo, Uta Kelo, Lalampa, Kapurung, Dange",
+        wisata: "Taman Nasional Lore Lindu, Danau Poso, Lembah Bada, Pantai Tanjung Karang, Kepulauan Togean",
+        ekonomi: "Pertanian (Kakao, Kelapa), Perikanan, Pertambangan, Kehutanan",
+        pdrb: "Rp 123,4 Triliun (2024)",
+        description: "Memiliki Taman Nasional Lore Lindu dan Danau Poso yang indah. Rumah bagi Suku Kaili dan Suku Lore dengan megalitikum kuno di Lembah Bada. Kepulauan Togean adalah surga tersembunyi untuk diving.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Megaliths_in_Bada_Valley.jpg/640px-Megaliths_in_Bada_Valley.jpg"
+      },
+      "Sulawesi Barat": {
+        name: "Sulawesi Barat",
+        capital: "Mamuju",
+        population: "1.406.600 (2025)",
+        area: "16.787 km²",
+        density: "84 jiwa/km²",
+        governor: "Ali Baal Masdar",
+        timezone: "WITA (UTC+8)",
+        suku: "Mandar, Bugis, Toraja",
+        bahasa: "Mandar, Bugis, Indonesia",
+        agama: "Islam (88.5%), Kristen Protestan (9.2%), Katolik (1.8%)",
+        kuliner: "Jepa, Bau Piapi, Apang, Ikan Bakar Mandar, Kapurung",
+        wisata: "Pantai Manakarra, Pulau Karampuang, Air Terjun Tamasapi, Pantai Dato",
+        ekonomi: "Perkebunan (Kakao, Kelapa), Pertanian, Perikanan, Kehutanan",
+        pdrb: "Rp 45,6 Triliun (2024)",
+        description: "Provinsi baru yang kaya akan hasil pertanian seperti kakao dan kelapa. Memiliki Pantai Manakarra yang indah dengan sunset menawan. Suku Mandar terkenal sebagai pelaut ulung.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Mamuju_Town_Square.jpg/640px-Mamuju_Town_Square.jpg"
+      },
+      "Sulawesi Selatan": {
+        name: "Sulawesi Selatan",
+        capital: "Makassar",
+        population: "9.255.000 (2025)",
+        area: "46.717 km²",
+        density: "198 jiwa/km²",
+        governor: "Andi Sudirman Sulaiman",
+        timezone: "WITA (UTC+8)",
+        suku: "Bugis, Makassar, Toraja, Mandar",
+        bahasa: "Bugis, Makassar, Toraja, Indonesia",
+        agama: "Islam (89.6%), Kristen Protestan (7.5%), Katolik (1.6%)",
+        kuliner: "Coto Makassar, Konro, Pallubasa, Pisang Epe, Sop Saudara",
+        wisata: "Fort Rotterdam, Pantai Losari, Tana Toraja, Pulau Samalona, Malino",
+        ekonomi: "Perdagangan, Perikanan, Pertanian, Industri, Pariwisata",
+        pdrb: "Rp 512,3 Triliun (2024)",
+        description: "Dikenal dengan budaya Bugis dan Makassar yang terkenal sebagai pelaut ulung. Memiliki Fort Rotterdam dan Pantai Losari. Tana Toraja dengan upacara pemakaman uniknya menjadi daya tarik wisata utama.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Fort_Rotterdam_Makassar.jpg/640px-Fort_Rotterdam_Makassar.jpg"
+      },
+      "Sulawesi Tenggara": {
+        name: "Sulawesi Tenggara",
+        capital: "Kendari",
+        population: "2.755.700 (2025)",
+        area: "38.068 km²",
+        density: "72 jiwa/km²",
+        governor: "Andi Harun",
+        timezone: "WITA (UTC+8)",
+        suku: "Tolaki, Muna, Buton, Bajo",
+        bahasa: "Tolaki, Muna, Buton, Indonesia",
+        agama: "Islam (96.5%), Kristen Protestan (2.8%)",
+        kuliner: "Kasuami, Luluta, Ikan Parende, Kacang Tanah Goreng, Sinonggi",
+        wisata: "Wakatobi, Pulau Labengki, Danau Napabale, Benteng Keraton Buton, Pantai Nambo",
+        ekonomi: "Pertambangan Nikel, Perkebunan, Perikanan, Pariwisata",
+        pdrb: "Rp 187,9 Triliun (2024)",
+        description: "Memiliki Taman Nasional Wakatobi dengan keindahan bawah laut yang menakjubkan dan merupakan Situs Warisan Dunia UNESCO. Produksi nikel terbesar di Indonesia dengan cadangan yang melimpah.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Wakatobi_underwater.jpg/640px-Wakatobi_underwater.jpg"
+      },
+      "Maluku Utara": {
+        name: "Maluku Utara",
+        capital: "Sofifi",
+        population: "1.343.200 (2025)",
+        area: "31.983 km²",
+        density: "42 jiwa/km²",
+        governor: "Abdul Gani Kasuba",
+        timezone: "WIT (UTC+9)",
+        suku: "Ternate, Tidore, Makian, Tobelo, Galela",
+        bahasa: "Ternate, Tidore, Tobelo, Indonesia",
+        agama: "Islam (74.5%), Kristen Protestan (22.3%), Katolik (2.8%)",
+        kuliner: "Gohu Ikan, Papeda, Ikan Kuah Pala, Nasi Lapola, Kue Sagu",
+        wisata: "Gunung Gamalama, Benteng Tolukko, Danau Tolire, Pulau Maitara, Keraton Ternate",
+        ekonomi: "Perkebunan (Pala, Cengkeh), Perikanan, Pertambangan, Pariwisata",
+        pdrb: "Rp 34,2 Triliun (2024)",
+        description: "Dikenal dengan rempah-rempahnya sejak zaman kolonial sebagai penghasil cengkeh dan pala. Memiliki Gunung Gamalama dan bekas Kesultanan Ternate dan Tidore yang bersejarah dalam perdagangan rempah dunia.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Ternate_from_Tidore.jpg/640px-Ternate_from_Tidore.jpg"
+      },
+      "Maluku": {
+        name: "Maluku",
+        capital: "Ambon",
+        population: "1.919.300 (2025)",
+        area: "46.914 km²",
+        density: "41 jiwa/km²",
+        governor: "Murad Ismail",
+        timezone: "WIT (UTC+9)",
+        suku: "Ambon, Lease, Seram, Kei, Aru, Tanimbar",
+        bahasa: "Ambon, Melayu Ambon, Indonesia",
+        agama: "Islam (50.8%), Kristen Protestan (42.5%), Katolik (6.2%)",
+        kuliner: "Papeda, Ikan Kuah Pala, Kohu-Kohu, Sagu Lempeng, Nasi Lapola",
+        wisata: "Pantai Natsepa, Kepulauan Banda, Pulau Saparua, Benteng Victoria, Ora Beach",
+        ekonomi: "Perikanan, Perkebunan (Pala, Cengkeh), Pariwisata, Kehutanan",
+        pdrb: "Rp 28,7 Triliun (2024)",
+        description: "Disebut 'Spice Islands' karena rempah-rempahnya yang terkenal di dunia. Memiliki banyak pulau kecil dengan pantai berpasir putih dan budaya yang unik. Kepulauan Banda adalah pusat perdagangan pala pada masa kolonial.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Banda_Neira.jpg/640px-Banda_Neira.jpg"
+      },
+      "Papua Barat": {
+        name: "Papua Barat",
+        capital: "Manokwari",
+        population: "1.156.800 (2025)",
+        area: "102.955 km²",
+        density: "11 jiwa/km²",
+        governor: "Dominggus Mandacan",
+        timezone: "WIT (UTC+9)",
+        suku: "Arfak, Biak, Numfor, Moi, Sough",
+        bahasa: "Biak, Arfak, Indonesia",
+        agama: "Kristen Protestan (65.5%), Islam (30.2%), Katolik (3.8%)",
+        kuliner: "Papeda, Ikan Bakar Manokwari, Udang Selingkuh, Sagu Lempeng, Ikan Kuah Kuning",
+        wisata: "Raja Ampat, Taman Nasional Teluk Cenderawasih, Pulau Mansinam, Danau Anggi",
+        ekonomi: "Perikanan, Pariwisata, Kehutanan, Pertambangan, Perkebunan",
+        pdrb: "Rp 45,8 Triliun (2024)",
+        description: "Memiliki Raja Ampat sebagai surga penyelaman dengan keanekaragaman hayati laut tertinggi di dunia. Hutan hujan yang masih alami dan budaya suku asli yang kaya. Manokwari adalah kota pertama yang menerima Injil di Papua.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Raja_Ampat%2C_Waisai.jpg/640px-Raja_Ampat%2C_Waisai.jpg"
+      },
+      "Papua": {
+        name: "Papua",
+        capital: "Jayapura",
+        population: "4.433.500 (2025)",
+        area: "319.036 km²",
+        density: "14 jiwa/km²",
+        governor: "Lukas Enembe",
+        timezone: "WIT (UTC+9)",
+        suku: "Dani, Asmat, Sentani, Yali, Bauzi, Kamoro",
+        bahasa: "Dani, Asmat, Sentani, Indonesia",
+        agama: "Kristen Protestan (63.5%), Islam (24.8%), Katolik (11.2%)",
+        kuliner: "Papeda, Ikan Bakar, Sagu Lempeng, Ulat Sagu, Aunu Senebre",
+        wisata: "Puncak Jaya, Danau Sentani, Taman Nasional Lorentz, Pantai Base-G, Lembah Baliem",
+        ekonomi: "Pertambangan (Tembaga, Emas), Kehutanan, Perikanan, Pertanian",
+        pdrb: "Rp 234,5 Triliun (2024)",
+        description: "Provinsi terbesar di Indonesia dengan keanekaragaman hayati dan budaya yang luar biasa. Memiliki Puncak Jaya (4.884 mdpl) sebagai gunung tertinggi di Indonesia. Taman Nasional Lorentz adalah Situs Warisan Dunia UNESCO.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Baliem_Valley.jpg/640px-Baliem_Valley.jpg"
+      },
+      "Papua Tengah": {
+        name: "Papua Tengah",
+        capital: "Nabire",
+        population: "1.437.200 (2025)",
+        area: "66.130 km²",
+        density: "22 jiwa/km²",
+        governor: "Ribka Haluk",
+        timezone: "WIT (UTC+9)",
+        suku: "Mee, Moni, Ekari, Damal, Amungme",
+        bahasa: "Mee, Ekari, Indonesia",
+        agama: "Kristen Protestan (72.5%), Islam (18.3%), Katolik (8.7%)",
+        kuliner: "Papeda, Ikan Bakar Danau, Sagu Bakar, Hipere, Kue Lontar",
+        wisata: "Taman Nasional Lorentz, Danau Paniai, Pegunungan Sudirman, Air Terjun Kali Biru",
+        ekonomi: "Pertambangan, Kehutanan, Pertanian, Perikanan",
+        pdrb: "Rp 34,7 Triliun (2024)",
+        description: "Provinsi baru yang terbentuk tahun 2022. Kaya akan sumber daya alam dan memiliki Taman Nasional Lorentz yang merupakan Situs Warisan Dunia UNESCO dengan ekosistem lengkap dari pantai hingga gletser.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Lorentz_River.jpg/640px-Lorentz_River.jpg"
+      },
+      "Papua Pegunungan": {
+        name: "Papua Pegunungan",
+        capital: "Wamena",
+        population: "1.459.100 (2025)",
+        area: "69.685 km²",
+        density: "21 jiwa/km²",
+        governor: "Wempi Wetipo",
+        timezone: "WIT (UTC+9)",
+        suku: "Dani, Lani, Yali, Nduga",
+        bahasa: "Dani, Lani, Indonesia",
+        agama: "Kristen Protestan (88.5%), Katolik (10.2%), Islam (1.1%)",
+        kuliner: "Hipere (Ubi Bakar), Papeda, Sagu Lempeng, Ikan Mujair Bakar, Ulat Sagu",
+        wisata: "Lembah Baliem, Festival Lembah Baliem, Gunung Trikora, Danau Habbema, Desa Jiwika",
+        ekonomi: "Pertanian (Ubi Jalar), Peternakan Babi, Pariwisata, Kerajinan Tradisional",
+        pdrb: "Rp 18,9 Triliun (2024)",
+        description: "Wilayah pegunungan dengan Lembah Baliem yang terkenal dan Suku Dani dengan budaya yang unik. Memiliki pertanian tradisional yang khas dengan sistem irigasi kuno. Festival Lembah Baliem adalah event budaya tahunan yang terkenal.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Dani_man_with_traditional_dress.jpg/640px-Dani_man_with_traditional_dress.jpg"
+      },
+      "Papua Selatan": {
+        name: "Papua Selatan",
+        capital: "Merauke",
+        population: "523.900 (2025)",
+        area: "127.280 km²",
+        density: "4 jiwa/km²",
+        governor: "Basilius Weremba",
+        timezone: "WIT (UTC+9)",
+        suku: "Marind, Asmat, Mappi, Muyu",
+        bahasa: "Marind, Asmat, Indonesia",
+        agama: "Katolik (58.5%), Kristen Protestan (32.8%), Islam (8.2%)",
+        kuliner: "Sagu Lempeng, Ikan Bakar, Papeda, Udang Sungai, Buah Merah",
+        wisata: "Taman Nasional Wasur, Pantai Lampu Satu, Tugu Sabang-Merauke, Rawa Biru",
+        ekonomi: "Pertanian (Padi), Perikanan, Kehutanan, Peternakan",
+        pdrb: "Rp 23,4 Triliun (2024)",
+        description: "Provinsi paling selatan di Papua dengan Taman Nasional Wasur yang memiliki ekosistem savana unik. Merauke dikenal sebagai Kota Rusa dan merupakan titik paling timur Indonesia (Sabang-Merauke). Suku Asmat terkenal dengan ukiran kayunya.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Wasur_National_Park.jpg/640px-Wasur_National_Park.jpg"
+      },
+      "Papua Barat Daya": {
+        name: "Papua Barat Daya",
+        capital: "Sorong",
+        population: "548.200 (2025)",
+        area: "35.128 km²",
+        density: "16 jiwa/km²",
+        governor: "Muhammad Musa'ad",
+        timezone: "WIT (UTC+9)",
+        suku: "Moi, Maybrat, Tehit, Imeko",
+        bahasa: "Moi, Maybrat, Indonesia",
+        agama: "Islam (52.5%), Kristen Protestan (38.2%), Katolik (8.8%)",
+        kuliner: "Papeda, Ikan Bakar Raja Ampat, Sagu Lempeng, Udang Galah, Ikan Kuah Kuning",
+        wisata: "Raja Ampat, Pulau Doom, Pantai Sorong, Kepulauan Misool, Taman Wisata Alam Sorong",
+        ekonomi: "Perikanan, Pariwisata, Pertambangan Minyak, Perdagangan",
+        pdrb: "Rp 67,8 Triliun (2024)",
+        description: "Provinsi baru yang terbentuk tahun 2022. Memiliki akses ke Raja Ampat dan kaya akan sumber daya alam. Sorong adalah pintu gerbang menuju Raja Ampat dan pusat ekonomi Papua Barat. Kaya akan keanekaragaman hayati laut.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Raja_Ampat%2C_Waisai.jpg/640px-Raja_Ampat%2C_Waisai.jpg"
+      }
+    };
+
+    // Dapatkan elemen modal dan search
+    const modal = document.getElementById("provinceModal");
+    const provinceInfo = document.getElementById("provinceInfo");
+    const closeBtn = document.getElementsByClassName("close")[0];
+    const searchInput = document.getElementById("provinceSearch");
+
+    // Pemetaan provinsi berdasarkan warna dan posisi
+    const provinceMapping = {
+      '#9FFFE1': {
+        regions: [
+          { name: 'Aceh', minX: 0, maxX: 200, minY: 0, maxY: 300 },
+          { name: 'Kalimantan Timur', minX: 800, maxX: 1100, minY: 300, maxY: 600 },
+          { name: 'Maluku Utara', minX: 1200, maxX: 1500, minY: 200, maxY: 500 }
+        ]
+      },
+      '#FFB3A0': {
+        regions: [
+          { name: 'Sumatera Utara', minX: 0, maxX: 300, minY: 100, maxY: 400 },
+          { name: 'Kalimantan Utara', minX: 900, maxX: 1200, minY: 0, maxY: 300 }
+        ]
+      },
+      '#E6E6E6': {
+        regions: [
+          { name: 'Sumatera Barat', minX: 0, maxX: 200, minY: 300, maxY: 500 },
+          { name: 'Riau', minX: 100, maxX: 400, minY: 250, maxY: 450 },
+          { name: 'Kepulauan Riau', minX: 200, maxX: 450, minY: 350, maxY: 550 },
+          { name: 'Jambi', minX: 100, maxX: 350, minY: 400, maxY: 600 },
+          { name: 'Sumatera Selatan', minX: 100, maxX: 400, minY: 500, maxY: 700 },
+          { name: 'Kepulauan Bangka Belitung', minX: 300, maxX: 500, minY: 550, maxY: 750 },
+          { name: 'Bengkulu', minX: 0, maxX: 250, minY: 550, maxY: 750 },
+          { name: 'Lampung', minX: 100, maxX: 350, minY: 650, maxY: 850 },
+          { name: 'Papua', minX: 1400, maxX: 1875, minY: 400, maxY: 860 },
+          { name: 'Papua Barat', minX: 1200, maxX: 1500, minY: 500, maxY: 800 },
+          { name: 'Papua Tengah', minX: 1300, maxX: 1600, minY: 450, maxY: 750 },
+          { name: 'Papua Selatan', minX: 1350, maxX: 1700, minY: 600, maxY: 860 },
+          { name: 'Papua Pegunungan', minX: 1450, maxX: 1800, minY: 500, maxY: 800 }
+        ]
+      },
+      '#E19FFF': {
+        regions: [
+          { name: 'Sulawesi Utara', minX: 1000, maxX: 1300, minY: 0, maxY: 300 },
+          { name: 'Gorontalo', minX: 1050, maxX: 1300, minY: 150, maxY: 400 },
+          { name: 'Sulawesi Tengah', minX: 950, maxX: 1250, minY: 250, maxY: 550 }
+        ]
+      },
+      '#F9FF9F': {
+        regions: [
+          { name: 'Sulawesi Selatan', minX: 950, maxX: 1250, minY: 450, maxY: 750 },
+          { name: 'Sulawesi Tenggara', minX: 1050, maxX: 1350, minY: 500, maxY: 800 },
+          { name: 'Sulawesi Barat', minX: 900, maxX: 1150, minY: 400, maxY: 700 }
+        ]
+      },
+      '#FFE39F': {
+        regions: [
+          { name: 'Maluku', minX: 1100, maxX: 1400, minY: 400, maxY: 700 }
+        ]
+      },
+      '#CCFF9F': {
+        regions: [
+          { name: 'Kalimantan Barat', minX: 500, maxX: 850, minY: 250, maxY: 600 },
+          { name: 'Kalimantan Tengah', minX: 700, maxX: 1000, minY: 350, maxY: 650 },
+          { name: 'Kalimantan Selatan', minX: 800, maxX: 1100, minY: 500, maxY: 750 }
+        ]
+      }
+    };
+
+    // Pemetaan untuk Jawa, Bali, NTB, NTT
+    const defaultMapping = [
+      { name: 'Banten', minX: 250, maxX: 450, minY: 650, maxY: 800 },
+      { name: 'DKI Jakarta', minX: 350, maxX: 500, minY: 650, maxY: 750 },
+      { name: 'Jawa Barat', minX: 350, maxX: 650, minY: 600, maxY: 800 },
+      { name: 'Jawa Tengah', minX: 500, maxX: 800, minY: 600, maxY: 800 },
+      { name: 'DI Yogyakarta', minX: 600, maxX: 750, minY: 650, maxY: 800 },
+      { name: 'Jawa Timur', minX: 700, maxX: 1000, minY: 600, maxY: 850 },
+      { name: 'Bali', minX: 900, maxX: 1050, minY: 650, maxY: 800 },
+      { name: 'Nusa Tenggara Barat', minX: 950, maxX: 1150, minY: 650, maxY: 850 },
+      { name: 'Nusa Tenggara Timur', minX: 1050, maxX: 1350, minY: 650, maxY: 860 }
+    ];
+
+    function findProvinceByPosition(x, y, fillColor) {
+      const colorKey = fillColor.toUpperCase();
+      
+      // Cek berdasarkan warna
+      if (provinceMapping[colorKey]) {
+        for (const region of provinceMapping[colorKey].regions) {
+          if (x >= region.minX && x <= region.maxX && 
+              y >= region.minY && y <= region.maxY) {
+            return region.name;
+          }
+        }
+      }
+      
+      // Cek default mapping (Jawa, Bali, NTB, NTT)
+      for (const region of defaultMapping) {
+        if (x >= region.minX && x <= region.maxX && 
+            y >= region.minY && y <= region.maxY) {
+          return region.name;
+        }
+      }
+      
+      return null;
+    }
+
+    // Mapping id SVG ke nama provinsi di data
+    const idToProvinceName = {
+      'aceh': 'Aceh',
+      'sumatra-utara': 'Sumatera Utara',
+      'sumatra-barat': 'Sumatera Barat',
+      'riau': 'Riau',
+      'kepulauan-riau': 'Kepulauan Riau',
+      'jambi': 'Jambi',
+      'sumatra-selatan': 'Sumatera Selatan',
+      'kepulauan-bangka-belitung': 'Kepulauan Bangka Belitung',
+      'bengkulu': 'Bengkulu',
+      'lampung': 'Lampung',
+      'banten': 'Banten',
+      'jawa-barat': 'Jawa Barat',
+      'jakarta': 'DKI Jakarta',
+      'jawa-tengah': 'Jawa Tengah',
+      'yogyakarta': 'DI Yogyakarta',
+      'jawa-timur': 'Jawa Timur',
+      'bali': 'Bali',
+      'nusa-tenggara-barat': 'Nusa Tenggara Barat',
+      'nusa-tenggara-timur': 'Nusa Tenggara Timur',
+      'kalimantan-barat': 'Kalimantan Barat',
+      'kalimantan-tengah': 'Kalimantan Tengah',
+      'kalimantan-selatan': 'Kalimantan Selatan',
+      'kalimantan-timur': 'Kalimantan Timur',
+      'kalimantan-utara': 'Kalimantan Utara',
+      'sulawesi-utara': 'Sulawesi Utara',
+      'gorontalo': 'Gorontalo',
+      'sulawesi-tengah': 'Sulawesi Tengah',
+      'sulawesi-barat': 'Sulawesi Barat',
+      'sulawesi-selatan': 'Sulawesi Selatan',
+      'sulawesi-tenggara': 'Sulawesi Tenggara',
+      'maluku-utara': 'Maluku Utara',
+      'maluku-1': 'Maluku',
+      'maluku-2': 'Maluku',
+      'maluku-3': 'Maluku',
+      'papua-barat': 'Papua Barat',
+      'papua': 'Papua',
+      'papua-tengah': 'Papua Tengah',
+      'papua-pegunungan': 'Papua Pegunungan',
+      'papua-selatan': 'Papua Selatan',
+      'papua-barat-daya': 'Papua Barat Daya'
+    };
+
+    // Muat SVG dan tambahkan event listener setelah dimuat
+    document.addEventListener('DOMContentLoaded', function() {
+      const svgObject = document.getElementById("indonesia-map");
+      
+      svgObject.addEventListener('load', function() {
+        const svgDoc = svgObject.contentDocument;
+        const allPaths = svgDoc.querySelectorAll('path');
+        
+        allPaths.forEach(path => {
+          const pathId = path.getAttribute('id');
+          const provinceName = idToProvinceName[pathId];
+          
+          if (provinceName && provincesData[provinceName]) {
+            const originalFill = window.getComputedStyle(path).fill;
+            path.style.cursor = 'pointer';
+            path.setAttribute('data-original-fill', originalFill);
+            
+            // Event click dan touch
+            path.addEventListener('click', function(e) {
+              e.preventDefault();
+              e.stopPropagation();
+              showProvinceInfo(provinceName);
+            });
+
+            path.addEventListener('touchend', function(e) {
+              e.preventDefault();
+              e.stopPropagation();
+              showProvinceInfo(provinceName);
+            });
+
+            // Efek hover dan touch
+            path.addEventListener('mouseenter', function() {
+              this.style.fill = '#2980b9';
+              this.style.stroke = '#fff';
+              this.style.strokeWidth = '2';
+            });
+
+            path.addEventListener('mouseleave', function() {
+              this.style.fill = this.getAttribute('data-original-fill');
+              this.style.stroke = '';
+              this.style.strokeWidth = '';
+            });
+
+            path.addEventListener('touchstart', function() {
+              this.style.fill = '#2980b9';
+              this.style.stroke = '#fff';
+              this.style.strokeWidth = '2';
+            });
+          }
+        });
+      });
+    });
+
+    // Fungsi untuk menampilkan info provinsi
+    function showProvinceInfo(provinceName) {
+      const provinceData = provincesData[provinceName];
+      console.log('Attempting to show:', provinceName, provinceData);
+
+      if (provinceData) {
+        // Isi konten modal dengan data provinsi lengkap
+        provinceInfo.innerHTML = `
+          <div class="province-header">
+            <h2>🗺️ ${provinceData.name}</h2>
+          </div>
+          
+          <div class="info-section">
+            <h3>📊 Data Umum</h3>
+            <div class="info-grid">
+              <div class="info-item">
+                <span class="info-icon">🏛️</span>
+                <div>
+                  <strong>Ibu Kota</strong>
+                  <p>${provinceData.capital}</p>
+                </div>
+              </div>
+              <div class="info-item">
+                <span class="info-icon">👥</span>
+                <div>
+                  <strong>Populasi</strong>
+                  <p>${provinceData.population}</p>
+                </div>
+              </div>
+              <div class="info-item">
+                <span class="info-icon">📏</span>
+                <div>
+                  <strong>Luas Wilayah</strong>
+                  <p>${provinceData.area}</p>
+                </div>
+              </div>
+              ${provinceData.density ? `
+              <div class="info-item">
+                <span class="info-icon">📍</span>
+                <div>
+                  <strong>Kepadatan</strong>
+                  <p>${provinceData.density}</p>
+                </div>
+              </div>` : ''}
+              ${provinceData.timezone ? `
+              <div class="info-item">
+                <span class="info-icon">🕐</span>
+                <div>
+                  <strong>Zona Waktu</strong>
+                  <p>${provinceData.timezone}</p>
+                </div>
+              </div>` : ''}
+              ${provinceData.governor ? `
+              <div class="info-item">
+                <span class="info-icon">👔</span>
+                <div>
+                  <strong>Gubernur</strong>
+                  <p>${provinceData.governor}</p>
+                </div>
+              </div>` : ''}
+            </div>
+          </div>
+
+          ${provinceData.suku || provinceData.bahasa || provinceData.agama ? `
+          <div class="info-section">
+            <h3>🎭 Demografi & Budaya</h3>
+            <div class="info-list">
+              ${provinceData.suku ? `
+              <div class="info-row">
+                <span class="info-icon">👨‍👩‍👧‍👦</span>
+                <div>
+                  <strong>Suku Bangsa:</strong>
+                  <p>${provinceData.suku}</p>
+                </div>
+              </div>` : ''}
+              ${provinceData.bahasa ? `
+              <div class="info-row">
+                <span class="info-icon">💬</span>
+                <div>
+                  <strong>Bahasa:</strong>
+                  <p>${provinceData.bahasa}</p>
+                </div>
+              </div>` : ''}
+              ${provinceData.agama ? `
+              <div class="info-row">
+                <span class="info-icon">🕌</span>
+                <div>
+                  <strong>Agama:</strong>
+                  <p>${provinceData.agama}</p>
+                </div>
+              </div>` : ''}
+            </div>
+          </div>` : ''}
+
+          ${provinceData.kuliner ? `
+          <div class="info-section">
+            <h3>🍽️ Kuliner Khas</h3>
+            <div class="info-content">
+              <p>${provinceData.kuliner}</p>
+            </div>
+          </div>` : ''}
+
+          ${provinceData.wisata ? `
+          <div class="info-section">
+            <h3>🏖️ Destinasi Wisata</h3>
+            <div class="info-content">
+              <p>${provinceData.wisata}</p>
+            </div>
+          </div>` : ''}
+
+          ${provinceData.ekonomi || provinceData.pdrb ? `
+          <div class="info-section">
+            <h3>💰 Ekonomi</h3>
+            <div class="info-list">
+              ${provinceData.ekonomi ? `
+              <div class="info-row">
+                <span class="info-icon">🏭</span>
+                <div>
+                  <strong>Sektor Utama:</strong>
+                  <p>${provinceData.ekonomi}</p>
+                </div>
+              </div>` : ''}
+              ${provinceData.pdrb ? `
+              <div class="info-row">
+                <span class="info-icon">💵</span>
+                <div>
+                  <strong>PDRB:</strong>
+                  <p>${provinceData.pdrb}</p>
+                </div>
+              </div>` : ''}
+            </div>
+          </div>` : ''}
+
+          <div class="info-section">
+            <h3>ℹ️ Tentang ${provinceData.name}</h3>
+            <div class="info-content">
+              <p>${provinceData.description}</p>
+            </div>
+          </div>
+
+          <img src="${provinceData.image}" alt="${provinceData.name}" class="province-image" onerror="this.style.display='none'">
+        `;
+
+        // Tampilkan modal dengan animasi
+        modal.style.display = "block";
+        document.body.style.overflow = "hidden";
+
+        // Highlight provinsi yang dipilih
+        const svgObject = document.getElementById("indonesia-map");
+        if (svgObject && svgObject.contentDocument) {
+          const svgDoc = svgObject.contentDocument;
+          const allPaths = svgDoc.querySelectorAll('path');
+          
+          allPaths.forEach(path => {
+            path.classList.remove('highlight');
+          });
+
+          // Highlight path yang diklik
+          allPaths.forEach(path => {
+            path.classList.remove('highlight');
+          });
+        }
+        
+        console.log('Showing info for:', provinceName);
+      } else {
+        console.log('Province data not found for:', provinceName);
+      }
+    }
+
+    // Tutup modal ketika tombol close diklik atau ditouch
+    closeBtn.onclick = function() {
+      modal.style.display = "none";
+      document.body.style.overflow = "auto";
+
+      // Hapus highlight
+      const svgObject = document.getElementById("indonesia-map");
+      if (svgObject && svgObject.contentDocument) {
+        const svgDoc = svgObject.contentDocument;
+        const allPaths = svgDoc.querySelectorAll('path');
+        allPaths.forEach(path => {
+          path.classList.remove('highlight');
+        });
+      }
+    }
+
+    closeBtn.addEventListener('touchend', function(e) {
+      e.preventDefault();
+      modal.style.display = "none";
+      document.body.style.overflow = "auto";
+
+      const svgObject = document.getElementById("indonesia-map");
+      if (svgObject && svgObject.contentDocument) {
+        const svgDoc = svgObject.contentDocument;
+        const allPaths = svgDoc.querySelectorAll('path');
+        allPaths.forEach(path => {
+          path.classList.remove('highlight');
+        });
+      }
+    });
+
+    // Tutup modal ketika mengklik di luar modal
+    window.onclick = function(event) {
+      if (event.target == modal) {
+        modal.style.display = "none";
+        document.body.style.overflow = "auto";
+
+        // Hapus highlight
+        const svgObject = document.getElementById("indonesia-map");
+        if (svgObject && svgObject.contentDocument) {
+          const svgDoc = svgObject.contentDocument;
+          const allPaths = svgDoc.querySelectorAll('path');
+          allPaths.forEach(path => {
+            path.classList.remove('highlight');
+          });
+        }
+      }
+    }
+
+    // Tutup modal dengan touch di luar modal
+    modal.addEventListener('touchend', function(event) {
+      if (event.target === modal) {
+        modal.style.display = "none";
+        document.body.style.overflow = "auto";
+      }
+    });
+    
+    // Tutup modal dengan tombol ESC
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape' && modal.style.display === 'block') {
+        modal.style.display = "none";
+        document.body.style.overflow = "auto";
+        
+        const svgObject = document.getElementById("indonesia-map");
+        if (svgObject && svgObject.contentDocument) {
+          const svgDoc = svgObject.contentDocument;
+          const allPaths = svgDoc.querySelectorAll('path');
+          allPaths.forEach(path => {
+            path.classList.remove('highlight');
+          });
+        }
+      }
+    });
+
+    // Fungsi pencarian provinsi
+    searchInput.addEventListener('input', function() {
+      const searchTerm = this.value.toLowerCase();
+      const svgObject = document.getElementById("indonesia-map");
+      if (!svgObject.contentDocument) return;
+      
+      const svgDoc = svgObject.contentDocument;
+      const allPaths = svgDoc.querySelectorAll('path');
+      
+      allPaths.forEach(path => {
+        const originalFill = path.getAttribute('data-original-fill');
+        if (originalFill) {
+          path.style.fill = originalFill;
+          path.style.stroke = '';
+          path.style.strokeWidth = '';
+        }
+      });
+
+      if (searchTerm.length > 0) {
+        for (const [pathId, provinceName] of Object.entries(idToProvinceName)) {
+          if (provinceName.toLowerCase().includes(searchTerm)) {
+            const provinceElement = svgDoc.getElementById(pathId);
+            if (provinceElement) {
+              provinceElement.style.fill = '#e74c3c';
+              provinceElement.style.stroke = '#fff';
+              provinceElement.style.strokeWidth = '2';
+            }
+          }
+        }
+      }
+    });
+
+    // Tambahkan event listener untuk tombol enter pada search
+    searchInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        const searchTerm = this.value.toLowerCase();
+        for (const [pathId, provinceName] of Object.entries(idToProvinceName)) {
+          if (provinceName.toLowerCase().includes(searchTerm)) {
+            showProvinceInfo(provinceName);
+            break;
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

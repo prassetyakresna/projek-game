@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #1a3a1a 0%, #2d5a2d 50%, #3d6a3d 100%); min-height: 100vh; padding: 20px; display: flex; align-items: center; justify-content: center; }
+    .container { max-width: 500px; width: 100%; background: linear-gradient(145deg, rgba(26, 58, 26, 0.98), rgba(34, 60, 34, 0.95)); border-radius: 20px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 30px rgba(76, 175, 80, 0.3); border: 3px solid rgba(139, 195, 74, 0.4); }
+    h2 { color: #dcedc8; margin-bottom: 30px; text-align: center; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6); }
+    .form-group { margin-bottom: 20px; }
+    label { display: block; color: #c5e1a5; margin-bottom: 8px; font-weight: 500; }
+    input { width: 100%; padding: 12px; border: 2px solid rgba(139, 195, 74, 0.3); border-radius: 10px; background: rgba(26, 58, 26, 0.5); color: #dcedc8; font-size: 16px; }
+    input:focus { outline: none; border-color: rgba(139, 195, 74, 0.6); }
+    .btn { width: 100%; padding: 12px; background: linear-gradient(135deg, #558b2f 0%, #689f38 100%); color: white; border: 2px solid rgba(139, 195, 74, 0.6); border-radius: 10px; cursor: pointer; font-size: 16px; font-weight: 600; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); transition: all 0.3s ease; }
+    .btn:hover { background: linear-gradient(135deg, #689f38 0%, #7cb342 100%); transform: translateY(-2px); }
+    .btn-secondary { background: linear-gradient(135deg, #616161 0%, #757575 100%); margin-top: 10px; }
+    .btn-secondary:hover { background: linear-gradient(135deg, #757575 0%, #9e9e9e 100%); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2><i class="fas fa-user-edit"></i> Edit Profile</h2>
+    <form id="editForm">
+      <div class="form-group">
+        <label>Nama Lengkap</label>
+        <input type="text" id="fullName" required>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="email" required>
+      </div>
+      <button type="submit" class="btn"><i class="fas fa-save"></i> Simpan</button>
+      <button type="button" onclick="window.location.href='dashboard.html'" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Kembali</button>
+    </form>
+  </div>
+
+  <script>
+    async function loadProfile() {
+      try {
+        const response = await fetch('../api/user/get-profile.php');
+        const result = await response.json();
+        
+        if (result.success) {
+          document.getElementById('fullName').value = result.data.full_name;
+          document.getElementById('email').value = result.data.email;
+        } else {
+          window.location.href = '../auth/login/login.html';
+        }
+      } catch (error) {
+        window.location.href = '../auth/login/login.html';
+      }
+    }
+
+    document.getElementById('editForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const fullName = document.getElementById('fullName').value;
+      const email = document.getElementById('email').value;
+      
+      try {
+        const response = await fetch('../api/user/update-profile.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ full_name: fullName, email: email })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+          alert('Profile berhasil diupdate!');
+          window.location.href = 'dashboard.html';
+        } else {
+          alert(result.message || 'Gagal update profile');
+        }
+      } catch (error) {
+        alert('Terjadi kesalahan');
+      }
+    });
+
+    loadProfile();
+  </script>
+</body>
+</html>

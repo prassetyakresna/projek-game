@@ -1,0 +1,48 @@
+# Installation marker
+.installed
+
+# Configuration files (if contains sensitive data)
+# includes/config.php
+
+# Logs
+*.log
+error_log
+debug.log
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Cache
+cache/
+tmp/
+temp/
+
+# Uploads (if any)
+uploads/
+files/
+
+# Node modules (if using npm)
+node_modules/
+
+# Composer (if using composer)
+vendor/

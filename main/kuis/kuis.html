@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Kuis Game Provinsi Indonesia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="kuis.css">
+</head>
+<body>
+    <div class="background-pattern"></div>
+    
+    <!-- Menu Selection -->
+    <div class="quiz-container" id="menuSelection">
+        <h2><i class="fas fa-gamepad"></i> KUIS GAME PROVINSI</h2>
+        
+        <div class="mode-selection">
+            <h3><i class="fas fa-trophy"></i> Pilih Mode Permainan</h3>
+            <div class="mode-grid">
+                <div class="mode-card" onclick="selectMode('classic')">
+                    <i class="fas fa-book"></i>
+                    <h4>Classic Mode</h4>
+                    <p>Kuis standar dengan berbagai jenis soal</p>
+                </div>
+                <div class="mode-card" onclick="selectMode('speed')">
+                    <i class="fas fa-bolt"></i>
+                    <h4>Speed Mode</h4>
+                    <p>Jawab cepat, waktu terbatas!</p>
+                </div>
+                <div class="mode-card" onclick="selectMode('survival')">
+                    <i class="fas fa-heart"></i>
+                    <h4>Survival Mode</h4>
+                    <p>Bertahan tanpa kesalahan</p>
+                </div>
+                <div class="mode-card" onclick="selectMode('challenge')">
+                    <i class="fas fa-fire"></i>
+                    <h4>Challenge Mode</h4>
+                    <p>Soal sulit, poin maksimal</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <div class="filter-group">
+                <label><i class="fas fa-layer-group"></i> Kategori:</label>
+                <select id="categorySelect" class="filter-select">
+                    <option value="all">Semua Kategori</option>
+                    <option value="ibukota">Ibukota Provinsi</option>
+                    <option value="geografis">Geografis</option>
+                    <option value="budaya">Budaya & Tradisi</option>
+                    <option value="wisata">Tempat Wisata</option>
+                    <option value="ekonomi">Ekonomi & Sumber Daya</option>
+                    <option value="sejarah">Sejarah</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label><i class="fas fa-signal"></i> Kesulitan:</label>
+                <select id="difficultySelect" class="filter-select">
+                    <option value="all">Semua Level</option>
+                    <option value="easy">Mudah</option>
+                    <option value="medium">Sedang</option>
+                    <option value="hard">Sulit</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="start-btn" onclick="startQuiz()"><i class="fas fa-play"></i> Mulai Kuis</button>
+        <button class="home-btn" onclick="window.location.href='../../index.html'"><i class="fas fa-home"></i> Kembali</button>
+    </div>
+    
+    <div class="quiz-container" id="quiz" style="display: none;">
+        <h2><i class="fas fa-gamepad"></i> KUIS GAME PROVINSI</h2>
+        
+        <!-- Game Stats -->
+        <div class="game-stats">
+            <div class="stat-item">
+                <i class="fas fa-star"></i>
+                <div>
+                    <div class="stat-label">SCORE</div>
+                    <div class="stat-value" id="scoreDisplay">0</div>
+                </div>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-heart"></i>
+                <div>
+                    <div class="stat-label">LIVES</div>
+                    <div class="stat-value" id="livesDisplay">❤️❤️❤️</div>
+                </div>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-fire"></i>
+                <div>
+                    <div class="stat-label">COMBO</div>
+                    <div class="stat-value" id="comboDisplay">x1</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Power-ups -->
+        <div class="powerups-container">
+            <button class="powerup-btn" id="freezeBtn" onclick="usePowerup('freeze')" title="Freeze Time (+10s)">
+                <i class="fas fa-snowflake"></i>
+                <span class="powerup-count" id="freezeCount">2</span>
+            </button>
+            <button class="powerup-btn" id="fiftyBtn" onclick="usePowerup('fifty')" title="50:50 (Hapus 2 jawaban salah)">
+                <i class="fas fa-divide"></i>
+                <span class="powerup-count" id="fiftyCount">2</span>
+            </button>
+            <button class="powerup-btn" id="skipBtn" onclick="usePowerup('skip')" title="Skip Question">
+                <i class="fas fa-forward"></i>
+                <span class="powerup-count" id="skipCount">1</span>
+            </button>
+        </div>
+
+        <div class="timer-container">
+            <div class="timer" id="timerBar">
+                <i class="fas fa-clock"></i>
+                <span id="time">30</span>s
+            </div>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+            <div class="progress-text">Level <span id="levelDisplay">1</span> / 10</div>
+        </div>
+        
+        <div class="question" id="question"></div>
+        <div class="options" id="options"></div>
+        <div id="result"></div>
+        
+        <div class="button-group">
+            <button class="home-btn" onclick="backToMenu()"><i class="fas fa-arrow-left"></i> Menu</button>
+            <button class="next-btn" onclick="nextQuestion()"><i class="fas fa-arrow-right"></i> Next</button>
+        </div>
+    </div>
+
+    <!-- Achievement Popup -->
+    <div class="achievement-popup" id="achievementPopup">
+        <i class="fas fa-trophy"></i>
+        <div class="achievement-text" id="achievementText"></div>
+    </div>
+
+    <script src="kuis.js"></script>
+    <script hidden>
+        const questions = [
+            { question: "1. Provinsi yang memiliki motto 'Berseri' adalah?", options: ["A. Jawa Timur", "B. Lampung", "C. Jambi", "D. Bengkulu"], answer: "B" },
+            { question: "2. Ibukota provinsi Bali adalah?", options: ["A. Mataram", "B. Denpasar", "C. Singaraja", "D. Gianyar"], answer: "B" },
+            { question: "3. Provinsi yang terletak di ujung timur Indonesia adalah?", options: ["A. Papua", "B. Maluku", "C. Nusa Tenggara Timur", "D. Sulawesi Tenggara"], answer: "A" },
+            { question: "4. Provinsi yang terkenal dengan Danau Toba adalah?", options: ["A. Sumatera Barat", "B. Sumatera Utara", "C. Riau", "D. Jambi"], answer: "B" },
+            { question: "5. Ibukota provinsi Jawa Tengah adalah?", options: ["A. Yogyakarta", "B. Semarang", "C. Surakarta", "D. Salatiga"], answer: "B" },
+            { question: "6. Provinsi yang memiliki garis pantai terpanjang di Indonesia adalah?", options: ["A. Jawa Barat", "B. Sulawesi Selatan", "C. Papua", "D. Kalimantan Timur"], answer: "A" },
+            { question: "7. Provinsi yang terkenal dengan Taman Nasional Komodo adalah?", options: ["A. Nusa Tenggara Barat", "B. Nusa Tenggara Timur", "C. Bali", "D. Jawa Timur"], answer: "A" },
+            { question: "8. Sebagian besar penduduk asal kecamatan gungung anyar pasti merasakan dampak pereonomian yang mulia merangsang tinggi karena dengan adanya wisata dikawasan tersebut yang biasa dikenal dengan?", options: ["A. Ekowisata mangrove", "B. Tugu Pahalawan", "C. Taman Suroboyo", "D. Pelabuhan tanjung perak"], answer: "A" },
+            { question: "9. Provinsi yang memiliki motto 'Gemah Ripah Loh Jinawi' adalah?", options: ["A. Jawa Barat", "B. Jawa Tengah", "C. Yogyakarta", "D. Jawa Timur"], answer: "B" },
+            { question: "10. Ibukota provinsi Aceh adalah?", options: ["A. Medan", "B. Banda Aceh", "C. Lhokseumawe", "D. Sabang"], answer: "B" }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let lives = 3;
+        let combo = 1;
+        let maxCombo = 1;
+        let timeLeft = 30;
+        let timer;
+        let userAnswers = Array(questions.length).fill(null);
+        let powerups = { freeze: 2, fifty: 2, skip: 1 };
+        let usedFifty = false;
+        let totalPoints = 0;
+
+        function showCustomConfirm(message, onConfirm) {
+            const modal = document.createElement('div');
+            modal.className = 'custom-confirm-modal';
+            modal.innerHTML = `
+                <div class="custom-confirm-content">
+                    <div class="confirm-icon">⚠️</div>
+                    <h3>Konfirmasi</h3>
+                    <p>${message}</p>
+                    <div class="confirm-buttons">
+                        <button class="confirm-btn cancel-btn" onclick="this.closest('.custom-confirm-modal').remove()"><i class="fas fa-times"></i> Batal</button>
+                        <button class="confirm-btn ok-btn" onclick="this.closest('.custom-confirm-modal').remove(); (${onConfirm})()"><i class="fas fa-check"></i> Ya, Keluar</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            setTimeout(() => modal.classList.add('show'), 10);
+        }
+
+        function returnToHome() {
+            showCustomConfirm('Apakah Anda yakin ingin kembali ke beranda? Progress kuis akan hilang.', function() {
+                window.location.href = '../../index.html';
+            });
+        }
+
+        function startTimer() {
+            clearInterval(timer);
+            timeLeft = 30;
+            updateTimerDisplay();
+            
+            timer = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    loseLife();
+                    showResultMessage("⏰ Waktu Habis!", false);
+                    setTimeout(nextQuestion, 1500);
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const timeEl = document.getElementById('time');
+            const timerBar = document.getElementById('timerBar');
+            timeEl.textContent = timeLeft;
+            
+            if (timeLeft <= 5) {
+                timerBar.classList.add('timer-warning');
+            } else {
+                timerBar.classList.remove('timer-warning');
+            }
+        }
+
+        function loseLife() {
+            lives--;
+            combo = 1;
+            updateStats();
+            
+            if (lives <= 0) {
+                clearInterval(timer);
+                setTimeout(() => showFinalResult(), 500);
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('scoreDisplay').textContent = totalPoints;
+            document.getElementById('comboDisplay').textContent = 'x' + combo;
+            
+            const hearts = '❤️'.repeat(lives) + '🖤'.repeat(3 - lives);
+            document.getElementById('livesDisplay').textContent = hearts;
+            
+            if (combo > 1) {
+                document.getElementById('comboDisplay').classList.add('combo-active');
+            } else {
+                document.getElementById('comboDisplay').classList.remove('combo-active');
+            }
+        }
+
+        function usePowerup(type) {
+            if (powerups[type] <= 0) return;
+            
+            powerups[type]--;
+            document.getElementById(type + 'Count').textContent = powerups[type];
+            
+            if (powerups[type] === 0) {
+                document.getElementById(type + 'Btn').classList.add('disabled');
+            }
+            
+            if (type === 'freeze') {
+                timeLeft += 10;
+                updateTimerDisplay();
+                showAchievement('⏸️ Time Freeze +10s!');
+            } else if (type === 'fifty') {
+                useFiftyFifty();
+            } else if (type === 'skip') {
+                showAchievement('⏭️ Question Skipped!');
+                clearInterval(timer);
+                currentQuestion++;
+                setTimeout(loadQuestion, 500);
+            }
+        }
+
+        function useFiftyFifty() {
+            const options = document.querySelectorAll('.options label');
+            const correctAnswer = questions[currentQuestion].answer[0];
+            let removed = 0;
+            
+            options.forEach(opt => {
+                const input = opt.querySelector('input');
+                if (input.value !== correctAnswer && removed < 2) {
+                    opt.style.opacity = '0.3';
+                    opt.style.pointerEvents = 'none';
+                    removed++;
+                }
+            });
+            
+            usedFifty = true;
+            showAchievement('🎯 50:50 Activated!');
+        }
+
+        function showAchievement(text) {
+            const popup = document.getElementById('achievementPopup');
+            document.getElementById('achievementText').textContent = text;
+            popup.classList.add('show');
+            
+            setTimeout(() => {
+                popup.classList.remove('show');
+            }, 2000);
+        }
+
+        function updateProgressBar() {
+            const progress = ((currentQuestion) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+        }
+
+        function loadQuestion() {
+            if (lives <= 0 || currentQuestion >= questions.length) {
+                showFinalResult();
+                return;
+            }
+            
+            usedFifty = false;
+            const q = questions[currentQuestion];
+            document.getElementById('question').textContent = q.question;
+            document.getElementById('levelDisplay').textContent = currentQuestion + 1;
+            
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = q.options.map((opt, index) => {
+                return `<label class="option-label"><input type="radio" name="answer" value="${opt[0]}"> ${opt}</label>`;
+            }).join('');
+            
+            document.getElementById('result').textContent = '';
+            document.getElementById('result').className = '';
+            
+            startTimer();
+            updateProgressBar();
+            updateStats();
+        }
+
+        function showResultMessage(message, isCorrect) {
+            const resultEl = document.getElementById('result');
+            resultEl.textContent = message;
+            resultEl.className = isCorrect ? 'correct' : 'wrong';
+        }
+
+        function nextQuestion() {
+            const selected = document.querySelector('input[name="answer"]:checked');
+            
+            if (!selected) {
+                loseLife();
+                showResultMessage("❌ Tidak ada jawaban!", false);
+            } else {
+                userAnswers[currentQuestion] = selected.value;
+                
+                if (selected.value === questions[currentQuestion].answer[0]) {
+                    score++;
+                    const points = 100 * combo + (timeLeft * 2);
+                    totalPoints += points;
+                    combo++;
+                    if (combo > maxCombo) maxCombo = combo;
+                    
+                    showResultMessage(`✅ Benar! +${points} pts`, true);
+                    
+                    if (combo === 3) showAchievement('🔥 Combo x3!');
+                    if (combo === 5) showAchievement('⚡ Combo x5! Amazing!');
+                } else {
+                    loseLife();
+                    showResultMessage(`❌ Salah! Jawaban: ${questions[currentQuestion].answer}`, false);
+                }
+            }
+            
+            clearInterval(timer);
+            currentQuestion++;
+            
+            setTimeout(() => {
+                if (lives > 0 && currentQuestion < questions.length) {
+                    loadQuestion();
+                } else {
+                    showFinalResult();
+                }
+            }, 1500);
+        }
+
+        function showFinalResult() {
+            const percentage = Math.round((score / questions.length) * 100);
+            let rank = "";
+            let rankIcon = "";
+            
+            if (totalPoints >= 2000) { rank = "LEGEND"; rankIcon = "👑"; }
+            else if (totalPoints >= 1500) { rank = "MASTER"; rankIcon = "💎"; }
+            else if (totalPoints >= 1000) { rank = "EXPERT"; rankIcon = "⭐"; }
+            else if (totalPoints >= 500) { rank = "PRO"; rankIcon = "🎯"; }
+            else { rank = "ROOKIE"; rankIcon = "🎮"; }
+            
+            document.getElementById('quiz').innerHTML = `
+                <div class="quiz-complete">
+                    <h2><i class="fas fa-trophy"></i> GAME OVER</h2>
+                    <div class="rank-badge">${rankIcon} ${rank}</div>
+                    <div class="final-score">${totalPoints} <span>POINTS</span></div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-number">${score}</div>
+                            <div class="stat-name">Correct</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon">❌</div>
+                            <div class="stat-number">${questions.length - score}</div>
+                            <div class="stat-name">Wrong</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon">🔥</div>
+                            <div class="stat-number">x${maxCombo}</div>
+                            <div class="stat-name">Max Combo</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon">📊</div>
+                            <div class="stat-number">${percentage}%</div>
+                            <div class="stat-name">Accuracy</div>
+                        </div>
+                    </div>
+                    
+                    <div class="achievements">
+                        <h3>🏆 Achievements</h3>
+                        <div class="achievement-list">
+                            ${score >= 5 ? '<span class="badge earned">🎯 Sharpshooter</span>' : '<span class="badge locked">🔒 Sharpshooter</span>'}
+                            ${maxCombo >= 5 ? '<span class="badge earned">🔥 Combo Master</span>' : '<span class="badge locked">🔒 Combo Master</span>'}
+                            ${percentage === 100 ? '<span class="badge earned">💯 Perfect Score</span>' : '<span class="badge locked">🔒 Perfect Score</span>'}
+                            ${lives === 3 ? '<span class="badge earned">❤️ Flawless</span>' : '<span class="badge locked">🔒 Flawless</span>'}
+                        </div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button class="home-btn" onclick="returnToHome()"><i class="fas fa-home"></i> Home</button>
+                        <button class="next-btn" onclick="location.reload()"><i class="fas fa-redo"></i> Play Again</button>
+                    </div>
+                </div>
+            `;
+        }
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk - Provinsi Indonesia</title>
+  <link rel="stylesheet" href="login.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="background-pattern"></div>
+  
+  <div class="auth-container">
+    <div class="auth-header">
+      <div class="back-button">
+        <a href="../welcome/welcome.html" class="back-link">
+          <span>←</span> Kembali
+        </a>
+      </div>
+      <div class="logo-circle small">
+        <span class="logo-icon">🔐</span>
+      </div>
+      <h1 class="auth-title">Masuk</h1>
+      <p class="auth-subtitle">Selamat datang kembali!</p>
+    </div>
+
+    <form class="auth-form" id="loginForm">
+      <div class="form-group">
+        <label for="username" class="form-label">
+          <span class="label-icon">👤</span>
+          Username atau Email
+        </label>
+        <input 
+          type="text" 
+          id="username" 
+          class="form-input" 
+          placeholder="Masukkan username atau email"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="password" class="form-label">
+          <span class="label-icon">🔒</span>
+          Password
+        </label>
+        <div class="password-wrapper">
+          <input 
+            type="password" 
+            id="password" 
+            class="form-input" 
+            placeholder="Masukkan password"
+            required
+          >
+          <button type="button" class="toggle-password" onclick="togglePassword('password')">
+            👁️
+          </button>
+        </div>
+      </div>
+
+      <div class="form-options">
+        <label class="checkbox-label">
+          <input type="checkbox" id="remember">
+          <span class="checkbox-custom"></span>
+          <span class="checkbox-text">Ingat saya</span>
+        </label>
+        <a href="../forgot/forgot-password.html" class="forgot-link">Lupa password?</a>
+      </div>
+
+      <button type="submit" class="auth-btn primary-btn full-width">
+        <span class="btn-icon">🚀</span>
+        <span class="btn-text">Masuk Sekarang</span>
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      <p class="footer-text">
+        Belum punya akun? 
+        <a href="../register/register.html" class="footer-link">Daftar di sini</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Custom Modal -->
+  <div id="customModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-icon" id="modalIcon"></div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <p class="modal-message" id="modalMessage"></p>
+      <button class="modal-btn" id="modalBtn">OK</button>
+    </div>
+  </div>
+
+  <script src="login.js"></script>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      
+      try {
+        const response = await fetch('../../api/auth/login.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+          localStorage.setItem('user', JSON.stringify(result.data));
+          showModal('success', 'Login Berhasil!', 'Selamat datang kembali!', () => {
+            window.location.href = '../../index.html';
+          });
+        } else {
+          showModal('error', 'Login Gagal', result.message);
+        }
+      } catch (error) {
+        showModal('error', 'Terjadi Kesalahan', 'Silakan coba lagi.');
+      }
+    });
+  </script>
+</body>
+</html>

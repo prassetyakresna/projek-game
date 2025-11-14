@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Kompetensi - Learning Quest</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+   <link rel="stylesheet" href="kompetensi.css">
+</head>
+<body>
+  <div class="background-pattern"></div>
+  
+  <div class="page-container">
+    <div class="game-container">
+      <div class="game-header">
+        <h1 class="game-title">Kompetensi</h1>
+        <div class="game-subtitle">Provinsi Indonesia</div>
+      </div>
+
+      <div class="navbar" id="navbarTabs">
+        <!-- Tabs will be loaded dynamically -->
+      </div>
+
+      <div class="kompetensi-content" id="kompetensiContent">
+        <div class="loading" style="text-align: center; padding: 50px; color: #c5e1a5;">
+          <i class="fas fa-spinner fa-spin" style="font-size: 48px;"></i>
+          <p style="margin-top: 20px;">Memuat data...</p>
+        </div>
+      </div>
+
+      <div class="navigation-buttons">
+        <button class="nav-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+        <button class="nav-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+      </div>
+
+      <a href="../../index.html" class="back-btn">
+        <span class="btn-icon"><i class="fas fa-arrow-left"></i></span>
+        <span class="btn-text">Kembali ke Beranda</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    let kompetensiData = [];
+    
+    const tabIcons = {
+      'standar_kompetensi': 'fa-flag-checkered',
+      'kompetensi_dasar': 'fa-layer-group',
+      'indikator': 'fa-list-check',
+      'tujuan_pembelajaran': 'fa-bullseye'
+    };
+    
+    const tabLabels = {
+      'standar_kompetensi': 'Standar Kompetensi',
+      'kompetensi_dasar': 'Kompetensi Dasar',
+      'indikator': 'Indikator',
+      'tujuan_pembelajaran': 'Tujuan Pembelajaran'
+    };
+    
+    async function loadKompetensi() {
+      try {
+        const response = await fetch('../../api/kompetensi/get-kompetensi.php');
+        const result = await response.json();
+        
+        if (result.success && result.data) {
+          kompetensiData = result.data;
+          renderTabs();
+          renderContent();
+          setupTabListeners();
+        }
+      } catch (error) {
+        console.error('Error loading kompetensi:', error);
+        document.getElementById('kompetensiContent').innerHTML = '<p style="text-align: center; color: #e74c3c; padding: 50px;">Gagal memuat data kompetensi</p>';
+      }
+    }
+    
+    function renderTabs() {
+      const navbar = document.getElementById('navbarTabs');
+      navbar.innerHTML = kompetensiData.map((comp, index) => `
+        <button class="nav-tab ${index === 0 ? 'active' : ''}" data-tab="${comp.type}">
+          <i class="fas ${tabIcons[comp.type]}"></i>
+          <span>${tabLabels[comp.type]}</span>
+        </button>
+      `).join('');
+    }
+    
+    function renderContent() {
+      const content = document.getElementById('kompetensiContent');
+      content.innerHTML = kompetensiData.map((comp, index) => `
+        <div class="kompetensi-section ${index === 0 ? 'active' : ''}" id="${comp.type}">
+          <h2 class="section-title">${comp.title}</h2>
+          ${comp.description}
+          ${comp.details.map(detail => `
+            ${detail.sub_title ? `<h3 style="margin-top: 20px; color: #2c3e50;">${detail.sub_title}</h3>` : ''}
+            ${detail.content}
+          `).join('')}
+        </div>
+      `).join('');
+    }
+    
+    function setupTabListeners() {
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const targetTab = tab.dataset.tab;
+          
+          document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+          document.querySelectorAll('.kompetensi-section').forEach(s => s.classList.remove('active'));
+          
+          tab.classList.add('active');
+          document.getElementById(targetTab).classList.add('active');
+        });
+      });
+    }
+    
+    function setupNavigationButtons() {
+      const tabs = document.querySelectorAll('.nav-tab');
+      const prevBtn = document.querySelector('.prev-btn');
+      const nextBtn = document.querySelector('.next-btn');
+      
+      prevBtn.addEventListener('click', () => {
+        const activeIndex = Array.from(tabs).findIndex(tab => tab.classList.contains('active'));
+        if (activeIndex > 0) tabs[activeIndex - 1].click();
+      });
+      
+      nextBtn.addEventListener('click', () => {
+        const activeIndex = Array.from(tabs).findIndex(tab => tab.classList.contains('active'));
+        if (activeIndex < tabs.length - 1) tabs[activeIndex + 1].click();
+      });
+    }
+    
+    async function init() {
+      await loadKompetensi();
+      setupNavigationButtons();
+    }
+    
+    init();
+  </script>
+  <script src="kompetensi.js"></script>
+</body>
+</html>

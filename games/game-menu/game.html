@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Edukatif - Provinsi Indonesia</title>
+  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="../achievement/game-system.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Memuat Game...</div>
+  </div>
+  <div class="background-pattern"></div>
+  
+  <div class="game-container">
+    <div class="game-header">
+      <h1 class="game-title">Game Edukatif</h1>
+      <div class="game-subtitle">Pilih Game Favoritmu!</div>
+    </div>
+
+    <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap;">
+      <a href="../achievement/achievement.html" style="background: linear-gradient(135deg, #f57c00, #ff9800); color: white; padding: 10px 20px; border-radius: 16px; text-decoration: none; font-weight: 600; border: 2px solid rgba(255, 193, 7, 0.6); box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4); font-family: 'VT323', monospace; font-size: 1.1rem; transition: all 0.3s;">🏆 Pencapaian</a>
+    </div>
+
+    <!-- Stats Panel -->
+    <div class="stats-panel" style="margin-bottom: 30px;">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-value" id="totalGames">0</span>
+          <span class="stat-label">Game Dimainkan</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value" id="totalScore">0</span>
+          <span class="stat-label">Total Skor</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value" id="gamesCompleted">0</span>
+          <span class="stat-label">Game Selesai</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-bottom: 20px;">
+      <a href="../../index.html" class="back-btn">← Kembali</a>
+    </div>
+
+    <div class="games-grid">
+      <a href="../memory-match/memory-match.html" class="game-card">
+        <div class="game-icon">🧠</div>
+        <h3>Memory Match</h3>
+        <p>Cocokkan provinsi dengan ibukotanya</p>
+        <div class="difficulty">★★☆☆☆</div>
+      </a>
+
+      <a href="../word-scramble/word-scramble.html" class="game-card">
+        <div class="game-icon">🔤</div>
+        <h3>Word Scramble</h3>
+        <p>Susun huruf jadi nama provinsi</p>
+        <div class="difficulty">★★★☆☆</div>
+      </a>
+
+      <a href="../quick-quiz/quick-quiz.html" class="game-card">
+        <div class="game-icon">⚡</div>
+        <h3>Quick Quiz</h3>
+        <p>Jawab pertanyaan secepat mungkin</p>
+        <div class="difficulty">★★★★☆</div>
+      </a>
+
+      <a href="../province-puzzle/province-puzzle.html" class="game-card">
+        <div class="game-icon">🧩</div>
+        <h3>Province Puzzle</h3>
+        <p>Teka-teki silang provinsi Indonesia</p>
+        <div class="difficulty">★★★★☆</div>
+      </a>
+
+      <a href="../speed-type/speed-type.html" class="game-card">
+        <div class="game-icon">⌨️</div>
+        <h3>Speed Type</h3>
+        <p>Ketik nama-nama Provinsi Indonesia secepat mungkin</p>
+        <div class="difficulty">★★★★☆</div>
+      </a>
+
+      <a href="../speed-match/speed-match.html" class="game-card">
+        <div class="game-icon">🚀</div>
+        <h3>Speed Match</h3>
+        <p>Cocokkan provinsi dengan ciri khasnya</p>
+        <div class="difficulty">★★★★★</div>
+      </a>
+    </div>
+  </div>
+
+  <script src="../achievement/game-system.js"></script>
+  <script src="game.js"></script>
+  <script>
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loadingScreen').classList.add('hidden');
+      }, 600);
+      updateStatsDisplay();
+    });
+
+    function updateStatsDisplay() {
+      const stats = gameSystem.stats;
+      document.getElementById('totalGames').textContent = stats.totalGamesPlayed;
+      document.getElementById('totalScore').textContent = stats.totalScore;
+      document.getElementById('gamesCompleted').textContent = stats.gamesCompleted;
+    }
+
+    document.querySelectorAll('.game-card').forEach(card => {
+      card.addEventListener('click', () => gameSystem.playSound('click'));
+    });
+  </script>
+</body>
+</html>

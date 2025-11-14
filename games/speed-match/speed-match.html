@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speed Match - Provinsi Indonesia</title>
+  <link rel="stylesheet" href="speed-match.css">
+</head>
+<body>
+  <div class="background-pattern"></div>
+  <canvas id="particleCanvas"></canvas>
+  
+  <div class="game-container">
+    <a href="../game-menu/game.html" class="back-btn">← Kembali</a>
+    
+    <div class="game-header">
+      <h1>🚀 Speed Match</h1>
+      <p>Cocokkan provinsi dengan ciri khasnya!</p>
+    </div>
+    
+    <div class="game-stats">
+      <div class="stat-item">
+        <span class="stat-label">⏱️ Waktu</span>
+        <span class="stat-value" id="timer">0:00</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">🎯 Skor</span>
+        <span class="stat-value" id="score">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">🔥 Combo</span>
+        <span class="stat-value" id="combo">0x</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">📊 Level</span>
+        <span class="stat-value" id="level">1</span>
+      </div>
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+      <span class="progress-text" id="progressText">0/6</span>
+    </div>
+
+    <div class="hint-container">
+      <button class="hint-btn" id="hintBtn" onclick="useHint()">💡 Hint (<span id="hintCount">3</span>)</button>
+    </div>
+    
+    <div class="match-container">
+      <div class="match-column" id="leftColumn">
+        <div class="column-header">🏛️ Provinsi</div>
+      </div>
+      <div class="match-column" id="rightColumn">
+        <div class="column-header">🎭 Ciri Khas</div>
+      </div>
+    </div>
+
+    <div class="game-controls">
+      <button class="control-btn" onclick="resetGame()">🔄 Reset</button>
+      <button class="control-btn" onclick="toggleSound()">🔊 <span id="soundText">ON</span></button>
+    </div>
+  </div>
+
+  <div class="modal" id="resultModal">
+    <div class="modal-content">
+      <h2 id="resultTitle">🎉 Level Selesai!</h2>
+      <div class="result-stats">
+        <p>⏱️ Waktu: <span id="finalTime">0:00</span></p>
+        <p>🎯 Skor: <span id="finalScore">0</span></p>
+        <p>🏆 High Score: <span id="highScore">0</span></p>
+      </div>
+      <div class="modal-buttons">
+        <button class="modal-btn" onclick="nextLevel()">➡️ Level Berikutnya</button>
+        <button class="modal-btn secondary" onclick="closeModal()">❌ Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/game-tracker.js"></script>
+  <script src="speed-match.js"></script>
+  <script>
+    let gameTracker = new GameTracker(GAME_IDS['speed-match'], 'Speed Match');
+    
+    const originalNextLevel = window.nextLevel;
+    window.nextLevel = async function() {
+      const score = parseInt(document.getElementById('score').textContent);
+      await gameTracker.saveScore(score, false);
+      originalNextLevel();
+    };
+  </script>
+</body>
+</html>

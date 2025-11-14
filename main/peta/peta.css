@@ -1,0 +1,851 @@
+ body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #1a3a1a 0%, #2d5a2d 50%, #3d6a3d 100%);
+      color: #e8f5e9;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 20% 30%, rgba(76, 175, 80, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(139, 195, 74, 0.1) 0%, transparent 40%);
+      z-index: -1;
+      animation: nature-pulse 10s ease-in-out infinite;
+    }
+
+    @keyframes nature-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.8; }
+    }
+
+    header {
+      background: linear-gradient(135deg, #2e7d32, #388e3c);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5), 0 0 20px rgba(76, 175, 80, 0.3);
+      border-bottom: 3px solid rgba(139, 195, 74, 0.5);
+      position: relative;
+    }
+
+    header::before {
+      content: '🌿';
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 40px;
+      opacity: 0.3;
+    }
+
+    header::after {
+      content: '🍃';
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 40px;
+      opacity: 0.3;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6), 0 0 15px rgba(139, 195, 74, 0.4);
+      font-weight: 700;
+    }
+
+    .home-button {
+      position: absolute;
+      left: 20px;
+      top: 20px;
+      background: linear-gradient(135deg, #f57c00, #ff9800);
+      color: white;
+      border: 2px solid rgba(255, 193, 7, 0.6);
+      padding: 10px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4), 0 0 10px rgba(255, 152, 0, 0.3);
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      z-index: 10;
+    }
+
+    .home-button:hover {
+      background: linear-gradient(135deg, #ff9800, #ffa726);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5), 0 0 15px rgba(255, 193, 7, 0.5);
+      border-color: rgba(255, 193, 7, 0.9);
+    }
+
+    .map-container {
+      max-width: 1000px;
+      margin: 20px auto;
+      background: linear-gradient(145deg, rgba(27, 94, 32, 0.95), rgba(46, 125, 50, 0.9));
+      padding: 25px;
+      border-radius: 24px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), inset 0 2px 10px rgba(139, 195, 74, 0.2), 0 0 30px rgba(76, 175, 80, 0.3);
+      border: 3px solid rgba(139, 195, 74, 0.5);
+      position: relative;
+    }
+
+    .map-container::before {
+      content: '🗺️';
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      font-size: 100px;
+      opacity: 0.08;
+      transform: rotate(15deg);
+    }
+
+    .map-wrapper {
+      position: relative;
+      width: 100%;
+      display: grid;
+      touch-action: manipulation;
+    }
+
+    .map-background {
+      grid-area: 1/1;
+      width: 100%;
+      height: auto;
+      z-index: 0;
+    }
+
+    #indonesia-map {
+      grid-area: 1/1;
+      width: 100%;
+      height: auto;
+      cursor: pointer;
+      z-index: 1;
+      pointer-events: auto;
+      touch-action: manipulation;
+    }
+
+    .province {
+      fill: #3498db;
+      stroke: #fff;
+      stroke-width: 0.5;
+      transition: all 0.3s;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    .province:hover,
+    .province:active {
+      fill: #2980b9;
+      stroke-width: 1;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      overflow-y: auto;
+      overflow-x: hidden;
+      animation: fadeIn 0.3s ease-in;
+      padding: 20px 10px;
+      box-sizing: border-box;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      background: linear-gradient(145deg, rgba(27, 94, 32, 0.98), rgba(46, 125, 50, 0.95));
+      margin: 20px auto;
+      padding: 25px;
+      border-radius: 24px;
+      width: 90%;
+      max-width: 650px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), inset 0 2px 10px rgba(139, 195, 74, 0.3), 0 0 40px rgba(76, 175, 80, 0.4);
+      animation: modalopen 0.4s;
+      position: relative;
+      color: #e8f5e9;
+      border: 3px solid rgba(139, 195, 74, 0.6);
+      box-sizing: border-box;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-content::before {
+      content: '🌳';
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      font-size: 100px;
+      opacity: 0.08;
+      transform: rotate(15deg);
+      pointer-events: none;
+    }
+
+    @keyframes modalopen {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .close {
+      color: #c5e1a5;
+      position: absolute;
+      right: 20px;
+      top: 10px;
+      font-size: 35px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(76, 175, 80, 0.2);
+      border: 2px solid rgba(139, 195, 74, 0.4);
+    }
+
+    .close:hover {
+      color: #fff;
+      background: linear-gradient(135deg, #f44336, #e53935);
+      transform: rotate(90deg) scale(1.1);
+      box-shadow: 0 4px 15px rgba(244, 67, 54, 0.5);
+      border-color: rgba(244, 67, 54, 0.8);
+    }
+
+    .province-info h2 {
+      color: #c5e1a5;
+      margin-top: 0;
+      border-bottom: 3px solid rgba(139, 195, 74, 0.6);
+      padding-bottom: 15px;
+      font-size: 32px;
+      text-align: center;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0 0 15px rgba(139, 195, 74, 0.5);
+      font-weight: 700;
+    }
+
+    .province-info p {
+      line-height: 1.8;
+      margin: 15px 0;
+      text-align: justify;
+      font-size: 16px;
+      color: #e8f5e9;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    .province-info img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 16px;
+      margin: 20px auto;
+      display: block;
+      border: 3px solid rgba(139, 195, 74, 0.6);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5), 0 0 20px rgba(76, 175, 80, 0.3);
+      transition: transform 0.3s ease;
+      object-fit: cover;
+    }
+    
+    .province-info img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6), 0 0 30px rgba(139, 195, 74, 0.5);
+      border-color: rgba(139, 195, 74, 0.9);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin: 15px 0;
+    }
+
+    .info-item {
+      background: linear-gradient(135deg, rgba(67, 160, 71, 0.6), rgba(76, 175, 80, 0.6));
+      padding: 18px;
+      border-radius: 16px;
+      border: 2px solid rgba(139, 195, 74, 0.5);
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+    
+    .info-item:hover {
+      background: linear-gradient(135deg, rgba(76, 175, 80, 0.7), rgba(85, 139, 47, 0.7));
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.4), 0 0 15px rgba(139, 195, 74, 0.4);
+      border-color: rgba(139, 195, 74, 0.8);
+    }
+
+    .info-item strong {
+      color: #c5e1a5;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+      font-weight: 700;
+    }
+
+    /* Styling untuk popup lengkap */
+    .province-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .province-header h2 {
+      margin: 0;
+      padding-right: 60px;
+    }
+
+    .province-badge {
+      background: linear-gradient(135deg, #ff9800, #f57c00);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      border: 2px solid rgba(255, 193, 7, 0.5);
+    }
+
+    .province-image {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      border: 3px solid rgba(139, 195, 74, 0.6);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+    .info-section {
+      background: linear-gradient(135deg, rgba(56, 142, 60, 0.4), rgba(67, 160, 71, 0.4));
+      padding: 20px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      border: 2px solid rgba(139, 195, 74, 0.4);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .info-section h3 {
+      color: #c5e1a5;
+      margin: 0 0 15px 0;
+      font-size: 20px;
+      border-bottom: 2px solid rgba(139, 195, 74, 0.5);
+      padding-bottom: 10px;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+    }
+
+    .info-section .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 0;
+    }
+
+    .info-section .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: linear-gradient(135deg, rgba(76, 175, 80, 0.5), rgba(85, 139, 47, 0.5));
+      padding: 15px;
+      border-radius: 12px;
+      border: 2px solid rgba(139, 195, 74, 0.4);
+    }
+
+    .info-icon {
+      font-size: 24px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+    }
+
+    .info-section .info-item div {
+      flex: 1;
+    }
+
+    .info-section .info-item strong {
+      display: block;
+      color: #c5e1a5;
+      font-size: 14px;
+      margin-bottom: 5px;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+    }
+
+    .info-section .info-item p {
+      margin: 0;
+      color: #e8f5e9;
+      font-size: 15px;
+      line-height: 1.5;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: linear-gradient(135deg, rgba(76, 175, 80, 0.3), rgba(85, 139, 47, 0.3));
+      padding: 15px;
+      border-radius: 12px;
+      border: 2px solid rgba(139, 195, 74, 0.3);
+    }
+
+    .info-row div {
+      flex: 1;
+    }
+
+    .info-row strong {
+      display: block;
+      color: #c5e1a5;
+      font-size: 15px;
+      margin-bottom: 5px;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+    }
+
+    .info-row p {
+      margin: 0;
+      color: #e8f5e9;
+      font-size: 15px;
+      line-height: 1.6;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    .info-content {
+      background: linear-gradient(135deg, rgba(76, 175, 80, 0.3), rgba(85, 139, 47, 0.3));
+      padding: 15px;
+      border-radius: 12px;
+      border: 2px solid rgba(139, 195, 74, 0.3);
+    }
+
+    .info-content p {
+      margin: 0;
+      color: #e8f5e9;
+      font-size: 15px;
+      line-height: 1.7;
+      text-align: justify;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #c5e1a5;
+      font-size: 14px;
+      padding: 20px;
+      background: linear-gradient(135deg, rgba(27, 94, 32, 0.8), rgba(46, 125, 50, 0.8));
+      border-top: 2px solid rgba(139, 195, 74, 0.5);
+      box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.3);
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    .search-container {
+      margin: 20px auto;
+      max-width: 500px;
+    }
+
+    #provinceSearch {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid rgba(139, 195, 74, 0.5);
+      border-radius: 16px;
+      font-size: 16px;
+      background: linear-gradient(135deg, rgba(46, 125, 50, 0.8), rgba(56, 142, 60, 0.8));
+      color: #e8f5e9;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3), inset 0 2px 5px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      box-sizing: border-box;
+    }
+
+    #provinceSearch::placeholder {
+      color: #aed581;
+    }
+
+    #provinceSearch:focus {
+      outline: none;
+      border-color: rgba(139, 195, 74, 0.9);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4), 0 0 20px rgba(139, 195, 74, 0.4);
+    }
+
+    .highlight {
+      fill: #e74c3c !important;
+      stroke: #fff !important;
+      stroke-width: 3px !important;
+      animation: pulse 1.5s infinite;
+      filter: drop-shadow(0 0 8px rgba(231, 76, 60, 0.8));
+    }
+
+    @keyframes pulse {
+      0% { 
+        opacity: 0.8;
+        transform: scale(1);
+      }
+      50% { 
+        opacity: 1;
+        transform: scale(1.02);
+      }
+      100% { 
+        opacity: 0.8;
+        transform: scale(1);
+      }
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .map-container {
+        max-width: 95%;
+        padding: 15px;
+      }
+      
+      h1 {
+        font-size: 24px;
+      }
+      
+      .modal-content {
+        width: 85%;
+        padding: 20px;
+      }
+      
+      .province-info h2 {
+        font-size: 28px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .province-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .province-badge {
+        align-self: flex-start;
+      }
+
+      .province-image {
+        height: 200px;
+      }
+
+      .info-section {
+        padding: 15px;
+      }
+
+      .info-section h3 {
+        font-size: 18px;
+      }
+
+      .info-section .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .info-icon {
+        font-size: 20px;
+      }
+
+      header {
+        padding: 15px 10px;
+      }
+      
+      h1 {
+        font-size: 20px;
+        padding-right: 10px;
+      }
+      
+      .home-button {
+        left: 10px;
+        top: 15px;
+        padding: 6px 12px;
+        font-size: 0.9rem;
+      }
+      
+      .map-container {
+        margin: 15px auto;
+        padding: 15px;
+      }
+      
+      .map-container p {
+        font-size: 14px;
+        margin-bottom: 12px;
+      }
+      
+      .search-container {
+        margin: 15px auto;
+      }
+      
+      #provinceSearch {
+        padding: 10px;
+        font-size: 14px;
+      }
+      
+      .modal {
+        padding: 15px 8px;
+      }
+      
+      .modal-content {
+        width: 95%;
+        margin: 10px auto;
+        padding: 20px 15px;
+        max-height: 85vh;
+      }
+      
+      .modal-content::before {
+        font-size: 80px;
+        top: -15px;
+        right: -15px;
+      }
+      
+      .province-info h2 {
+        font-size: 24px;
+        padding-bottom: 12px;
+        padding-right: 50px;
+      }
+      
+      .province-info p {
+        font-size: 15px;
+        margin: 12px 0;
+      }
+      
+      .info-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      
+      .info-item {
+        padding: 12px;
+        font-size: 14px;
+      }
+      
+      .close {
+        right: 12px;
+        top: 10px;
+        font-size: 30px;
+        width: 36px;
+        height: 36px;
+        z-index: 10;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .province-image {
+        height: 180px;
+      }
+
+      .info-section {
+        padding: 12px;
+        margin-bottom: 15px;
+      }
+
+      .info-section h3 {
+        font-size: 16px;
+        margin-bottom: 12px;
+      }
+
+      .info-section .info-item,
+      .info-row {
+        padding: 12px;
+        gap: 10px;
+      }
+
+      .info-icon {
+        font-size: 18px;
+      }
+
+      .info-section .info-item strong,
+      .info-row strong {
+        font-size: 13px;
+      }
+
+      .info-section .info-item p,
+      .info-row p,
+      .info-content p {
+        font-size: 13px;
+      }
+
+      .province-badge {
+        font-size: 12px;
+        padding: 6px 12px;
+      }
+
+      header {
+        padding: 12px 8px;
+      }
+      
+      h1 {
+        font-size: 15px;
+        line-height: 1.3;
+        padding-right: 5px;
+      }
+      
+      .home-button {
+        left: 8px;
+        top: 12px;
+        padding: 6px 10px;
+        font-size: 0.8rem;
+      }
+      
+      .map-container {
+        margin: 10px auto;
+        padding: 12px;
+        border-radius: 20px;
+      }
+      
+      .map-container p {
+        font-size: 12px;
+        margin-bottom: 10px;
+      }
+      
+      .search-container {
+        margin: 12px auto;
+      }
+      
+      #provinceSearch {
+        padding: 10px;
+        font-size: 14px;
+        border-radius: 12px;
+      }
+      
+      .modal {
+        padding: 10px 5px;
+      }
+      
+      .modal-content {
+        width: 96%;
+        margin: 5px auto;
+        padding: 18px 12px;
+        border: 2px solid rgba(139, 195, 74, 0.6);
+        border-radius: 20px;
+        max-height: 92vh;
+      }
+      
+      .modal-content::before {
+        font-size: 60px;
+        top: -10px;
+        right: -10px;
+      }
+      
+      .province-info h2 {
+        font-size: 19px;
+        padding-bottom: 10px;
+        padding-right: 35px;
+        border-bottom: 2px solid rgba(139, 195, 74, 0.6);
+      }
+      
+      .province-info p {
+        font-size: 13px;
+        line-height: 1.6;
+        margin: 10px 0;
+      }
+      
+      .info-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin: 10px 0;
+      }
+      
+      .info-item {
+        padding: 10px;
+        font-size: 12px;
+        border-radius: 12px;
+      }
+      
+      .province-info img {
+        margin: 12px 0;
+        border: 2px solid rgba(139, 195, 74, 0.6);
+        border-radius: 12px;
+      }
+      
+      .close {
+        right: 8px;
+        top: 8px;
+        font-size: 26px;
+        width: 34px;
+        height: 34px;
+        z-index: 10;
+      }
+      
+      footer {
+        font-size: 11px;
+        padding: 15px 10px;
+      }
+    }
+    
+    @media (max-width: 360px) {
+      h1 {
+        font-size: 13px;
+      }
+      
+      .home-button {
+        padding: 5px 8px;
+        font-size: 0.75rem;
+      }
+      
+      .map-container {
+        padding: 10px;
+        border-radius: 16px;
+      }
+      
+      .map-container p {
+        font-size: 11px;
+      }
+      
+      #provinceSearch {
+        padding: 9px;
+        font-size: 13px;
+        border-radius: 10px;
+      }
+      
+      .modal-content {
+        padding: 15px 10px;
+        width: 98%;
+        border-radius: 16px;
+      }
+      
+      .modal-content::before {
+        font-size: 50px;
+      }
+      
+      .province-info h2 {
+        font-size: 17px;
+        padding-right: 32px;
+      }
+      
+      .province-info p {
+        font-size: 12px;
+      }
+      
+      .info-item {
+        padding: 8px;
+        font-size: 11px;
+      }
+      
+      .close {
+        font-size: 24px;
+        width: 30px;
+        height: 30px;
+        right: 6px;
+        top: 6px;
+      }
+    }
+
